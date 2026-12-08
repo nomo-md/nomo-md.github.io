@@ -1,0 +1,282 @@
+[
+  {
+    "slug": "nomo/workspace",
+    "title": {
+      "zh": "打开笔记文件夹",
+      "en": "Open a folder of notes"
+    },
+    "instructions": {
+      "zh": "已有一批 .md 文件时，可以把它们所在的文件夹作为工作区打开。",
+      "en": "Open the folder containing your .md files to work on them together."
+    },
+    "steps": {
+      "zh": [
+        "在 Nomo 主页点「打开文件夹」，选中笔记所在的文件夹并确认。",
+        "在左侧文件树里展开子文件夹，点文件名打开笔记。再打开另一篇，点上方标签就能在两篇之间切换。",
+        "要找整个文件夹里的某句话，按 `Ctrl+Shift+F`（macOS 用 `⌘⇧F`），输入几个字，点结果即可跳到原文。"
+      ],
+      "en": [
+        "On the Nomo home screen, click **Open folder**, select the folder containing your notes and confirm.",
+        "Expand a folder in the sidebar and click a file to open it. Open another note, then click the tabs above the editor to switch between them.",
+        "To find a phrase anywhere in the folder, press `Ctrl+Shift+F` (`⌘⇧F` on macOS), type a few words and click a match to open that passage."
+      ]
+    },
+    "related": [
+      "nomo/find-and-replace",
+      "nomo/cloud"
+    ]
+  },
+  {
+    "slug": "nomo/editing-modes",
+    "title": {
+      "zh": "切换语义编辑、源码或双栏",
+      "en": "Switch between formatted text, source and split view"
+    },
+    "instructions": {
+      "zh": "打开一篇笔记后，可以从「显示」菜单选择编辑方式。",
+      "en": "With a note open, choose how to edit it from the View menu."
+    },
+    "steps": {
+      "zh": [
+        "选「显示 → 语义编辑」直接在排好版的正文中写作。例如，输入 `# 周末采购` 会得到一级标题。",
+        "要检查标题前的井号、链接地址或图片路径，选「显示 → 源码」。在语义编辑和源码之间切换也可以按 `Ctrl+E`（macOS 用 `⌘E`）。",
+        "要一边改源码一边看排版，选「显示 → 双栏」。两栏编辑的是同一份笔记，改动会同步，保存一次即可。"
+      ],
+      "en": [
+        "Choose **View → Semantic** to write in the formatted document. For example, typing `# Weekend shopping` creates a level-one heading.",
+        "Choose **View → Source** to inspect heading markers, link addresses or image paths. Use `Ctrl+E` (`⌘E` on macOS) to switch between formatted text and source.",
+        "Choose **View → Split view** to edit the source alongside the formatted text. Both panes edit the same note, so changes appear in both and you only need to save once."
+      ]
+    },
+    "tip": {
+      "zh": "如果正在并排对照两篇文档，先切到单篇文档的普通标签，再开启双栏。",
+      "en": "If you are comparing two documents side by side, switch to a regular single-document tab before opening split view."
+    }
+  },
+  {
+    "slug": "nomo/insert-images",
+    "title": {
+      "zh": "插入截图或图片文件",
+      "en": "Insert a screenshot or image file"
+    },
+    "instructions": {
+      "zh": "截图可以直接粘贴，已经存成文件的图片可以拖进正文。",
+      "en": "Paste a screenshot from the clipboard or drag an existing image file into your note."
+    },
+    "steps": {
+      "zh": [
+        "复制截图，在正文中点一下要放图的位置，按 `Ctrl+V`（macOS 用 `⌘V`）。如果图片已在文件夹里，把文件拖到正文中要插图的地方再松手。",
+        "新笔记使用本地图片时，如果 Nomo 提示保存文档，先给笔记选定文件夹和文件名。Nomo 会根据笔记的位置存放图片并插入引用。",
+        "要查看图片存放在哪里，选「显示 → 源码」查看图片路径。要更改以后导入图片的位置，打开「设置 → 图片 → 图片处理方式」，可选「当前文件夹」「assets 文件夹」或「文档.assets」。"
+      ],
+      "en": [
+        "Copy the screenshot, click where you want it in the note and press `Ctrl+V` (`⌘V` on macOS). For an image already on disk, drag the file into the editor and drop it where it belongs.",
+        "When adding a local image to a new note, Nomo may ask you to save the note first. Choose a folder and file name so Nomo can store the image and insert its path.",
+        "Choose **View → Source** to see the image path. For future imports, open **Settings → Images → Image handling strategy** and choose **Current folder**, **assets folder** or **Document .assets**."
+      ]
+    },
+    "tip": {
+      "zh": "把带本地图片的 .md 发给别人时，一起发送图片文件，并保留它们和笔记之间的目录关系。",
+      "en": "When sharing a .md file with local images, include the image files and keep their paths relative to the note."
+    },
+    "related": [
+      "images",
+      "nomo/export"
+    ]
+  },
+  {
+    "slug": "nomo/files",
+    "title": {
+      "zh": "保存笔记或另存副本",
+      "en": "Save a note or make a copy"
+    },
+    "instructions": {
+      "zh": "第一次保存决定这篇笔记在电脑上的位置。之后可以从主页继续写。",
+      "en": "The first save gives a note a location on your computer. You can reopen it from Home."
+    },
+    "steps": {
+      "zh": [
+        "在笔记中按 `Ctrl+S`（macOS 用 `⌘S`）。第一次保存时选文件夹，输入文件名，例如 `会议记录.md`，然后保存。",
+        "要让 Nomo 在停笔后保存修改，用 `Ctrl+,`（macOS 用 `⌘,`）打开设置，在「通用」打开「自动保存」。可以在同一处调整「自动保存延迟」。",
+        "要保留当前版本，先保存原稿，再选「文件 → 另存为」，换个文件名保存副本。",
+        "下次在主页的「最近文档」点文件名。文件已经移动时，点「打开文件」，到新位置选择它。"
+      ],
+      "en": [
+        "Press `Ctrl+S` (`⌘S` on macOS). On the first save, choose a folder, enter a name such as `meeting.md` and save.",
+        "To save changes when you pause typing, open Settings with `Ctrl+,` (`⌘,` on macOS). Under **General**, turn on **Auto save** and adjust **Autosave delay**.",
+        "To keep the current version, save the original, then choose **File → Save as** and give the copy a different name.",
+        "Next time, click the file under **Recent documents** on Home. If you have moved it, click **Open file** and select it at its new location."
+      ]
+    },
+    "related": [
+      "nomo/recovery"
+    ]
+  },
+  {
+    "slug": "nomo/recovery",
+    "title": {
+      "zh": "找回未保存的草稿",
+      "en": "Recover an unsaved draft"
+    },
+    "instructions": {
+      "zh": "未保存的文字可以从恢复列表找回。要重新打开一组标签，可以在主页恢复上次工作区。",
+      "en": "Use the recovery list to find unsaved text. To reopen a previous set of tabs, use the workspace restore action on Home."
+    },
+    "steps": {
+      "zh": [
+        "打开「文件 → 恢复未保存文档…」。列表中有多份草稿时，选择要找回的那一篇。",
+        "选「恢复草稿」，检查打开的内容，再按 `Ctrl+S`（macOS 用 `⌘S`）保存。如果提示磁盘文件也改过，选「另存草稿」并使用新文件名，就能保留两个版本。",
+        "暂时拿不准时，选「稍后处理」。草稿会留在恢复列表，之后可以从同一个文件菜单再次打开。"
+      ],
+      "en": [
+        "Choose **File → Recover unsaved documents…**. If several drafts are listed, select the one you want.",
+        "Choose **Restore draft**, review the text and press `Ctrl+S` (`⌘S` on macOS) to save it. If the file on disk has also changed, choose **Save draft as** and use a new name to keep both versions.",
+        "If you want to decide later, choose **Later**. The draft stays in the recovery list, which you can reopen from the same File menu."
+      ]
+    },
+    "tip": {
+      "zh": "如果要找的是上次打开的标签和文件夹，回到主页。有可恢复的布局时，点击「恢复上次工作区」。",
+      "en": "To reopen your previous tabs and folder, go to Home. Choose “Restore last workspace” when a saved layout is available."
+    },
+    "related": [
+      "nomo/files"
+    ]
+  },
+  {
+    "slug": "nomo/cloud",
+    "title": {
+      "zh": "设置 WebDAV 并离线写作",
+      "en": "Set up WebDAV and work offline"
+    },
+    "instructions": {
+      "zh": "云端工作区（Beta）会在电脑上保存一份服务器目录，方便断网时继续写。",
+      "en": "A cloud workspace (Beta) keeps a local copy of a server folder so you can keep writing offline."
+    },
+    "procedures": [
+      {
+        "title": {
+          "zh": "首次连接",
+          "en": "Connect for the first time"
+        },
+        "steps": {
+          "zh": [
+            "打开「设置 → 云端」，点「添加新的云端」。填写工作区名称、WebDAV 服务地址、根目录和账号凭据。",
+            "点「测试连接」。确认能读取指定目录后，点「保存工作区」，回到主页，打开刚命名的工作区。"
+          ],
+          "en": [
+            "Open **Settings → Cloud** and click **Add cloud workspace**. Enter a workspace name, the WebDAV server address, the root directory and your credentials.",
+            "Click **Test connection**. Once Nomo confirms the directory is readable, click **Save workspace**, return to Home and open the workspace you named."
+          ]
+        }
+      },
+      {
+        "title": {
+          "zh": "离线编辑和查看同步状态",
+          "en": "Work offline and check sync status"
+        },
+        "steps": {
+          "zh": [
+            "第一次联网打开时，Nomo 会在后台下载根目录中的笔记、图片和附件。离开网络前，点右下角的云图标查看进度，等需要的文件下载完成。",
+            "断网时照常打开已下载的笔记并保存。重新联网并打开该工作区后，Nomo 会同步修改。点云图标可以查看进度或错误，也可以点「立即同步」。"
+          ],
+          "en": [
+            "The first time you open the workspace online, Nomo downloads the notes, images and attachments in the root directory. Before going offline, click the cloud icon at the bottom right and wait for the files you need to download.",
+            "Open downloaded notes and save them as usual while offline. When you are back online with the workspace open, Nomo syncs your changes. Click the cloud icon to check progress or errors, or choose **Sync now**."
+          ]
+        }
+      }
+    ],
+    "tip": {
+      "zh": "本机和服务器之间会同步新增、修改和删除。如果两边都修改了同一份文件，Nomo 会保留冲突副本，方便对照两份内容。",
+      "en": "New files, edits and deletions sync in both directions. If the same file changed on both sides, Nomo keeps a conflict copy so you can compare the two versions."
+    }
+  },
+  {
+    "slug": "nomo/find-and-replace",
+    "title": {
+      "zh": "查找、替换或搜索整个文件夹",
+      "en": "Find, replace or search a folder"
+    },
+    "instructions": {
+      "zh": "知道文字在哪篇笔记里，可以在文档内查找。只记得几个词时，可以搜索整个工作区。",
+      "en": "Use Find when you know which note to open. Use global search when you only remember a phrase."
+    },
+    "procedures": [
+      {
+        "title": {
+          "zh": "查找或替换当前笔记中的文字",
+          "en": "Find or replace in the current note"
+        },
+        "steps": {
+          "zh": [
+            "按 `Ctrl+F`（macOS 用 `⌘F`），输入要找的词。用查找面板里的箭头逐个查看匹配位置。",
+            "要改字，按 `Ctrl+H`（macOS 用 `⌘⌥F`），输入原词和替换词。核对选中的匹配后点「替换当前」。"
+          ],
+          "en": [
+            "Press `Ctrl+F` (`⌘F` on macOS) and type a word. Use the arrows in the Find panel to move between matches.",
+            "To change the wording, press `Ctrl+H` (`⌘⌥F` on macOS), enter the old and new text, check the selected match and click **Replace current**."
+          ]
+        }
+      },
+      {
+        "title": {
+          "zh": "在多篇笔记中定位原文",
+          "en": "Find a passage across notes"
+        },
+        "steps": {
+          "zh": [
+            "按 `Ctrl+Shift+F`（macOS 用 `⌘⇧F`）。搜索框下方会显示范围。打开了文件夹时搜索整个工作区，单独打开文档时搜索已打开的标签，也包括尚未保存的修改。",
+            "输入要找的文字，在按文件分组的结果中点一条匹配，即可打开文档并跳到那句话。"
+          ],
+          "en": [
+            "Press `Ctrl+Shift+F` (`⌘⇧F` on macOS). The scope appears below the search field. With a folder open, Nomo searches that workspace. With individual files open, it searches your open tabs, including unsaved edits.",
+            "Type the text and click a match under a file name to open the note at that passage."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "slug": "nomo/export",
+    "title": {
+      "zh": "导出 PDF、Word、HTML 或打印",
+      "en": "Export to PDF, Word or HTML, or print"
+    },
+    "instructions": {
+      "zh": "发给别人阅读可以选 PDF，在浏览器里阅读可以选 HTML，交给别人继续编辑可以选 Word。",
+      "en": "Use PDF for a paginated copy, HTML for a browser, or Word for someone who will continue editing."
+    },
+    "procedures": [
+      {
+        "title": {
+          "zh": "导出一份文件",
+          "en": "Export a copy"
+        },
+        "steps": {
+          "zh": [
+            "打开要分享的笔记。在 Windows 或 Linux 上打开「文件 → 导出」并选择格式。在 macOS 上从「文件」菜单直接选择「导出 PDF…」「导出 Word…」或「导出 HTML…」。",
+            "选择保存位置和文件名，确认导出。把生成的文件发给对方，原来的 .md 仍可继续编辑。"
+          ],
+          "en": [
+            "Open the note. On Windows or Linux, choose **File → Export** and select the format. On macOS, choose **Export PDF…**, **Export Word…** or **Export HTML…** directly from the **File** menu.",
+            "Choose a destination and file name, then confirm. Share the exported file and keep the original .md for editing."
+          ]
+        }
+      },
+      {
+        "title": {
+          "zh": "打印当前笔记",
+          "en": "Print the current note"
+        },
+        "steps": {
+          "zh": [
+            "选「文件 → 打印…」，在系统打印界面选择打印机和纸张，再确认打印。打印内容包含当前笔记尚未保存的修改。"
+          ],
+          "en": [
+            "Choose **File → Print…**, select your printer and paper settings in the system dialog, then confirm. The printout includes the current note’s unsaved changes."
+          ]
+        }
+      }
+    ]
+  }
+]

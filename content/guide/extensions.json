@@ -1,0 +1,368 @@
+[
+  {
+    "slug": "task-lists",
+    "navTitle": { "zh": "任务列表（勾选）", "en": "Task lists" },
+    "title": {
+      "zh": "做一张能打勾的清单",
+      "en": "Make a checklist you can tick"
+    },
+    "instructions": {
+      "zh": "列出今天要做的两件事，做完一件就勾掉一件。先写短横线和空格，再写一对方括号。括号里留一个空格是待办，填一个 x 就是完成。最后按一下空格，写下要做的事。",
+      "en": "List two things to do today and tick each one as you finish it. Type a hyphen and a space, then square brackets. Leave a space inside the brackets for an open task, or type x for a finished one. After the brackets, press Space and type the task."
+    },
+    "source": {
+      "zh": "- [ ] 整理笔记\n- [x] 写完初稿",
+      "en": "- [ ] Organize notes\n- [x] Finish the draft"
+    },
+    "tip": {
+      "zh": "在 Nomo 中，点一下方框就能勾选任务。如果已经写好了要做的事，把光标放在那一行，按「任务列表」快捷键就能给它加上方框。",
+      "en": "Click a checkbox in Nomo to tick the task. To add a checkbox to a line you have already written, place the cursor on the line and use the Task list shortcut."
+    },
+    "commands": [
+      "task-list"
+    ],
+    "preview": {
+      "zh": "<ul class=\"task-sample\"><li><input type=\"checkbox\" disabled aria-label=\"未完成\"> 整理笔记</li><li><input type=\"checkbox\" checked disabled aria-label=\"已完成\"> 写完初稿</li></ul>",
+      "en": "<ul class=\"task-sample\"><li><input type=\"checkbox\" disabled aria-label=\"Incomplete\"> Organize notes</li><li><input type=\"checkbox\" checked disabled aria-label=\"Complete\"> Finish the draft</li></ul>"
+    },
+    "exercise": {
+      "zh": "把第一项的 `[ ]` 改成 `[x]`，两项就都打上勾了。",
+      "en": "Change `[ ]` in the first item to `[x]`. Both tasks should now have a checkmark."
+    }
+  },
+  {
+    "slug": "tables",
+    "related": ["lessons/expense-table"],
+    "navTitle": { "zh": "表格", "en": "Tables" },
+    "title": {
+      "zh": "把数量排成表格",
+      "en": "Put quantities in a table"
+    },
+    "instructions": {
+      "zh": "假设你要记下铅笔和笔记本各有多少。把名字放在左边、数量放在右边，读起来就是一张两列的小表。",
+      "en": "Suppose you want to count pencils and notebooks. Put the names on the left and the quantities on the right to make a two-column table."
+    },
+    "writingSteps": {
+      "zh": ["第一行写列名：`| 品名 | 数量 |`。中间的竖线把两个格子隔开。", "换一行写 `| --- | --- |`。每列各放三个短横线，编辑器就知道上一行是表头。", "再换一行写 `| 铅笔 | 12 |`，第一条记录就有了。照样加一行，就能记下笔记本的数量。"],
+      "en": ["Name the columns with `| Item | Quantity |`. The middle vertical bar separates the two cells.", "On the next line type `| --- | --- |`. Three hyphens in each column tell the editor that the line above is the header.", "Add `| Pencils | 12 |` on a new line for your first item. Add another line in the same way for the notebooks."]
+    },
+    "source": {
+      "zh": "| 品名 | 数量 |\n| --- | --- |\n| 铅笔 | 12 |\n| 笔记本 | 3 |",
+      "en": "| Item | Quantity |\n| --- | --- |\n| Pencils | 12 |\n| Notebooks | 3 |"
+    },
+    "tip": {
+      "zh": "在 Nomo 的表格里按 Tab 移到下一格，按 Shift+Tab 返回上一格。",
+      "en": "Inside a table in Nomo, press Tab for the next cell or Shift+Tab for the previous one."
+    },
+    "commands": [
+      "insert-table"
+    ],
+    "exercise": {
+      "zh": "想把数量靠右排？把第二行改成 `| --- | ---: |`。只多了一个英文冒号，再看看 12 和 3 的右边缘。",
+      "en": "To line the numbers up on the right, change the second line to `| --- | ---: |`. Look at the right edges of 12 and 3 after you add that colon."
+    }
+  },
+  {
+    "slug": "strikethrough",
+    "navTitle": { "zh": "删除线", "en": "Strikethrough" },
+    "title": {
+      "zh": "划掉已经改过的字",
+      "en": "Cross out old wording"
+    },
+    "instructions": {
+      "zh": "把周二的约定改到周三，还想留下原来的日期？在旧日期两边各放两个波浪号 ~，读者就能看见旧日期上划了一条线。",
+      "en": "An appointment moved from Tuesday to Wednesday and you want to leave the old date visible. Put two tildes (~) on each side of the old date to cross it out."
+    },
+    "source": {
+      "zh": "交付日期从 ~~周二~~ 改到周三。",
+      "en": "Delivery moved from ~~Tuesday~~ to Wednesday."
+    },
+    "tip": {
+      "zh": "选中旧文字再按删除线快捷键，会保留文字并画线。再次切换可恢复普通文字。",
+      "en": "Select the old wording and use the strikethrough shortcut to keep it visible with a line through it. Toggle it again to remove the line."
+    },
+    "commands": [
+      "strike"
+    ],
+    "exercise": {
+      "zh": "试着把自己的旧日期放进 `~~周二~~`，新日期写在外面。",
+      "en": "Replace Tuesday inside `~~Tuesday~~` with your old date. Write the new date outside the tildes."
+    }
+  },
+  {
+    "slug": "underline",
+    "navTitle": { "zh": "下划线", "en": "Underline" },
+    "title": {
+      "zh": "在字下面画线",
+      "en": "Underline a word"
+    },
+    "instructions": {
+      "zh": "在 Nomo 里，要给「收件地址」画下划线，可以把 <u> 放在它前面，再把 </u> 放在它后面。这两个记号告诉软件从哪里开始画线、在哪里停。",
+      "en": "To underline “delivery address” in Nomo, type <u> before it and </u> after it. These two marks tell the app where the line starts and ends."
+    },
+    "source": {
+      "zh": "请填写<u>收件地址</u>。",
+      "en": "Enter the <u>delivery address</u>."
+    },
+    "tip": {
+      "zh": "在 Nomo 里，选中「收件地址」再按「下划线」快捷键，也能画出这条线。其他编辑器对这种写法的支持可能不同。",
+      "en": "In Nomo you can also select “delivery address” and use the Underline shortcut. Support for this markup varies across Markdown editors."
+    },
+    "commands": [
+      "underline"
+    ],
+    "preview": {
+      "zh": "<p>请填写<u>收件地址</u>。</p>",
+      "en": "<p>Enter the <u>delivery address</u>.</p>"
+    },
+    "exercise": {
+      "zh": "把开头的 `<u>` 移到「地址」前面，只给「地址」两个字画线。",
+      "en": "Move the opening mark so only “address” is between the two marks. See which word keeps the underline."
+    }
+  },
+  {
+    "slug": "highlight",
+    "navTitle": { "zh": "高亮", "en": "Highlights" },
+    "title": {
+      "zh": "像用荧光笔一样标重点",
+      "en": "Highlight a passage"
+    },
+    "instructions": {
+      "zh": "纸上可以用荧光笔涂出重点。在 Nomo 里，把 <mark> 放在重点前面，再在末尾放 </mark>，这几个字的背后就会有一块颜色。",
+      "en": "On paper you can run a highlighter over a phrase. In Nomo, put <mark> before the phrase and </mark> after it to give just those words a coloured background."
+    },
+    "source": {
+      "zh": "复习时再看<mark>第三章</mark>。",
+      "en": "Revisit <mark>chapter three</mark> when studying."
+    },
+    "tip": {
+      "zh": "选中文字后也可以使用 Nomo 的高亮工具。要改用键盘操作，可在快捷键设置中给「高亮」分配一个组合键。",
+      "en": "You can also select text and use Nomo’s highlight tool. To apply it from the keyboard, assign a combination to Highlight in Settings."
+    },
+    "commands": [
+      "highlight"
+    ],
+    "preview": {
+      "zh": "<p>复习时再看<mark>第三章</mark>。</p>",
+      "en": "<p>Revisit <mark>chapter three</mark> when studying.</p>"
+    },
+    "exercise": {
+      "zh": "换成你今天想复习的一句话，让两个记号刚好包住要记的部分。",
+      "en": "Try a sentence you want to remember. Keep only the part you want to highlight between the two marks."
+    }
+  },
+  {
+    "slug": "subscript-superscript",
+    "navTitle": { "zh": "上标与下标", "en": "Super- and subscripts" },
+    "title": {
+      "zh": "把数字写小，放在字的上方或下方",
+      "en": "Write a raised or lowered number"
+    },
+    "instructions": {
+      "zh": "水的化学式 H₂O 里，2 很小，位置也低一点，这叫下标。把 2 夹在两个波浪号中间，Nomo 就会这样显示它。写平方时，用两个 ^ 把数字夹起来，数字就变成上标。",
+      "en": "In H₂O, the small 2 sits below the letters. This is a subscript. Put the 2 between two tildes to show it that way in Nomo. For a power, put the number between carets (^) to raise it as a superscript."
+    },
+    "source": {
+      "zh": "水：H~2~O\n\n平方：x^2^",
+      "en": "Water: H~2~O\n\nSquared: x^2^"
+    },
+    "tip": {
+      "zh": "下标两侧各写一个波浪号。每侧两个会变成删除线。上下标在这里直接输入标记。",
+      "en": "Use one tilde on each side for a subscript. Two tildes on each side produce strikethrough. Type the delimiters directly for these examples."
+    },
+    "commands": [],
+    "preview": {
+      "zh": "<p>水：H<sub>2</sub>O</p><p>平方：x<sup>2</sup></p>",
+      "en": "<p>Water: H<sub>2</sub>O</p><p>Squared: x<sup>2</sup></p>"
+    },
+    "exercise": {
+      "zh": "把 `x^2^` 改成 `x^3^`，看看 3 的位置。",
+      "en": "Change `x^2^` to `x^3^` and look at where the 3 appears."
+    }
+  },
+  {
+    "slug": "footnotes",
+    "related": ["lessons/reading-note"],
+    "navTitle": { "zh": "脚注", "en": "Footnotes" },
+    "title": {
+      "zh": "用脚注补充一句话",
+      "en": "Add a note at the bottom"
+    },
+    "instructions": {
+      "zh": "想补一句「这条路大约两公里」，又想让读者一口气读完正文？在句末留个小号码，把说明写在下面，这就是脚注。例子里的两处 [^1] 对应的是同一条说明。",
+      "en": "Want to add “about two kilometres” without interrupting the sentence? Leave a little number at the end and put the explanation below. That is a footnote. Both [^1] marks in the example refer to the same note."
+    },
+    "source": {
+      "zh": "这条路线适合步行。[^1]\n\n[^1]: 全程约两公里。",
+      "en": "The route is walkable.[^1]\n\n[^1]: About two kilometres in total."
+    },
+    "tip": {
+      "zh": "一篇文档可以有多个脚注，用不同标识区分，例如 [^map]。移动正文时，记得保留对应的定义。",
+      "en": "Use different identifiers for different footnotes, such as [^map]. When moving text, keep the corresponding definition in the document."
+    },
+    "commands": [
+      "insert-footnote"
+    ],
+    "preview": {
+      "zh": "<p>这条路线适合步行。<sup><a href=\"#sample-note\">1</a></sup></p><p class=\"sample-footnote\" id=\"sample-note\"><sup>1</sup> 全程约两公里。</p>",
+      "en": "<p>The route is walkable.<sup><a href=\"#sample-note\">1</a></sup></p><p class=\"sample-footnote\" id=\"sample-note\"><sup>1</sup> About two kilometres in total.</p>"
+    },
+    "exercise": {
+      "zh": "把示例复制到 Nomo，在源码里把脚注说明改成「往返约四公里」。回到语义编辑，把鼠标移到正文里的脚注标记上，查看修改后的说明。",
+      "en": "Copy the example into Nomo. In Source, change the footnote text to “About four kilometres round trip”. Switch to Semantic and hover over the reference in the sentence to read the new text."
+    }
+  },
+  {
+    "slug": "code-blocks",
+    "related": ["lessons/document-markdown"],
+    "navTitle": { "zh": "代码块", "en": "Code blocks" },
+    "title": {
+      "zh": "把几行代码原样放进文档",
+      "en": "Show several lines of code"
+    },
+    "instructions": {
+      "zh": "要把几行程序发给别人，可以在代码的上面和下面各放一行三个反引号。两行记号之间的内容会放在一起，空格和换行也会保留。这一块就叫代码块。",
+      "en": "To share several lines of a program, put three backticks on a line above the code and three on a line below it. The text between them stays together, including its spaces and line breaks. This is a code block."
+    },
+    "source": {
+      "zh": "```js\nconst message = \"你好，Nomo\";\nconsole.log(message);\n```",
+      "en": "```js\nconst message = \"Hello, Nomo\";\nconsole.log(message);\n```"
+    },
+    "tip": {
+      "zh": "代码里要展示三个反引号时，外侧可以改用四个反引号。编辑代码块时，用「块后插入段落」回到正文继续写。",
+      "en": "If the example contains three consecutive backticks, use four for the outer fence. In Nomo, use the paragraph-after command to continue writing outside the code block."
+    },
+    "commands": [
+      "insert-code-block",
+      "paragraph-after"
+    ],
+    "exercise": {
+      "zh": "把示例里的问候语换成自己的名字。开头的 `js` 表示 JavaScript，编辑器可以据此给代码上色。",
+      "en": "Replace the greeting with your name. The `js` after the first fence means JavaScript and lets an editor colour the code."
+    }
+  },
+  {
+    "slug": "math",
+    "navTitle": { "zh": "数学公式", "en": "Maths" },
+    "title": {
+      "zh": "写出平方和数学公式",
+      "en": "Write a square or a formula"
+    },
+    "instructions": {
+      "zh": "打字时怎么把 r 的平方写成数学书里的样子？用美元符号把公式括起来，在 r 后面写 ^2，2 就会显示在右上角。想让一个公式单独占一行，就像示例那样用两对美元符号。",
+      "en": "How do you make r squared look the way it does in a maths book? Put the expression between dollar signs and write ^2 after r to raise the 2. For a formula on its own, put two dollar signs on a line above it and two below it."
+    },
+    "source": {
+      "zh": "半径为 $r$ 的圆，其面积为\n\n$$\nA = \\pi r^2\n$$",
+      "en": "For a circle of radius $r$, the area is\n\n$$\nA = \\pi r^2\n$$"
+    },
+    "tip": {
+      "zh": "示例中的 \\pi 表示圆周率，^2 表示平方。用「插入公式块」快捷键可以另起一块写公式。要在句子里写公式，用一对美元符号把它括起来。",
+      "en": "In the example, \\pi means pi and ^2 means squared. The shortcut inserts a display math block. For inline math, type the delimiters in your sentence."
+    },
+    "commands": [
+      "insert-math-block"
+    ],
+    "preview": {
+      "zh": "<p>半径为 <i>r</i> 的圆，其面积为</p><math display=\"block\" aria-label=\"A 等于 π 乘以 r 的平方\"><mi>A</mi><mo>=</mo><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup></math>",
+      "en": "<p>For a circle of radius <i>r</i>, the area is</p><math display=\"block\" aria-label=\"A equals pi times r squared\"><mi>A</mi><mo>=</mo><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup></math>"
+    },
+    "exercise": {
+      "zh": "先试一小句 `半径的平方是 $r^2$。`，观察数字 2。",
+      "en": "Try the sentence `The radius squared is $r^2$.` and look at the 2."
+    }
+  },
+  {
+    "slug": "mermaid",
+    "navTitle": { "zh": "Mermaid 流程图", "en": "Mermaid flowcharts" },
+    "title": {
+      "zh": "用文字画出流程图",
+      "en": "Draw a flowchart with words"
+    },
+    "instructions": {
+      "zh": "你想画两个框，从「草稿」指向「定稿」。Mermaid 可以把这样的文字说明画成图。下面示例第一行指定用 Mermaid 画图，最后一行的三个反引号表示说明写完了。",
+      "en": "Imagine a box for “Draft” with an arrow pointing to a box for “Final”. Mermaid draws that picture from a text description. The first line of the example tells Nomo to draw a Mermaid diagram. The three backticks on the last line end the description."
+    },
+    "source": {
+      "zh": "```mermaid\nflowchart LR\n  A[草稿] --> B[定稿]\n```",
+      "en": "```mermaid\nflowchart LR\n  A[Draft] --> B[Final]\n```"
+    },
+    "tip": {
+      "zh": "A 和 B 分别代表两个框，方括号里是框的名字。中间的 --> 是连线，LR 表示从左到右。",
+      "en": "A and B stand for the two boxes. The text in brackets names each box, --> connects them, and LR means left to right."
+    },
+    "commands": [
+      "insert-code-block"
+    ],
+    "preview": {
+      "zh": "<div class=\"sample-flow\" role=\"img\" aria-label=\"从草稿到定稿\"><span>草稿</span> → <span>定稿</span></div>",
+      "en": "<div class=\"sample-flow\" role=\"img\" aria-label=\"Draft leads to Final\"><span>Draft</span> → <span>Final</span></div>"
+    },
+    "exercise": {
+      "zh": "在 Nomo 里把方括号中的「定稿」换成「发布」。框里的字会跟着变，箭头的方向保持从左到右。",
+      "en": "In Nomo, replace “Final” inside the brackets with “Published”. The box label changes while the arrow still points from left to right."
+    }
+  },
+  {
+    "slug": "callouts",
+    "navTitle": { "zh": "提示框", "en": "Callouts" },
+    "title": {
+      "zh": "把一条提醒单独摆出来",
+      "en": "Set a reminder apart"
+    },
+    "instructions": {
+      "zh": "如果有一句话特别值得读者留意，可以单独放在提示框里。先写 > [!NOTE]，下一行写 > 和空格，再写提醒的内容。",
+      "en": "To give a reminder its own box, start with > [!NOTE]. On the next line, type > and a space, followed by the reminder."
+    },
+    "source": {
+      "zh": "> [!NOTE]\n> 图片和文档放在同一文件夹时，可使用相对路径。",
+      "en": "> [!NOTE]\n> Use a relative path for an image stored next to the document."
+    },
+    "tip": {
+      "zh": "保留第二行开头的 >，这样内容才属于同一个提示块。",
+      "en": "Keep the > on the second line so the message stays inside the callout."
+    },
+    "commands": [
+      "insert-callout"
+    ],
+    "preview": {
+      "zh": "<aside class=\"sample-callout\"><strong>Note</strong><p>图片和文档放在同一文件夹时，可使用相对路径。</p></aside>",
+      "en": "<aside class=\"sample-callout\"><strong>Note</strong><p>Use a relative path for an image stored next to the document.</p></aside>"
+    },
+    "exercise": {
+      "zh": "保留第一行，把第二行的文字换成「记得带充电器」。",
+      "en": "Keep the first line and change the message on the second to “Remember your charger”."
+    }
+  },
+  {
+    "slug": "details",
+    "navTitle": { "zh": "折叠内容", "en": "Collapsible text" },
+    "title": {
+      "zh": "把长清单折起来",
+      "en": "Fold a long list away"
+    },
+    "instructions": {
+      "zh": "想让读者先看到「查看行李清单」，点一下才出现里面的东西？下面的 summary 写按钮上显示的文字，details 把可以展开的部分包在一起。",
+      "en": "Want readers to see “Show packing list” and open it only if they need it? The summary is the label they click. The details marks wrap the part that can open and close."
+    },
+    "source": {
+      "zh": "<details>\n<summary>查看行李清单</summary>\n\n雨伞、车票、钥匙。\n\n</details>",
+      "en": "<details>\n<summary>Show packing list</summary>\n\nUmbrella, ticket and keys.\n\n</details>"
+    },
+    "tip": {
+      "zh": "正文段落与标签之间留空行，并保留末尾的 </details>。",
+      "en": "Leave blank lines around the body paragraph and keep the closing </details> tag."
+    },
+    "commands": [
+      "insert-details"
+    ],
+    "preview": {
+      "zh": "<details><summary>查看行李清单</summary><p>雨伞、车票、钥匙。</p></details>",
+      "en": "<details><summary>Show packing list</summary><p>Umbrella, ticket and keys.</p></details>"
+    },
+    "exercise": {
+      "zh": "先点一下示例里的「查看行李清单」。在自己的笔记里，把这几个字改成「查看答案」，再把里面的文字换成答案。",
+      "en": "Click “Show packing list” in the example. In your own note, change the label to “Show answer” and put an answer inside."
+    }
+  }
+]

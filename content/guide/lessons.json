@@ -1,0 +1,317 @@
+[
+  {
+    "slug": "lessons/event-notice",
+    "title": {
+      "zh": "写一张读书会通知",
+      "en": "Write a book club notice"
+    },
+    "instructions": {
+      "zh": "一张可以发给朋友的通知，要让人一眼找到时间和集合地点。先试两种换行，再把地点、时间和要带的东西排成一篇笔记。",
+      "en": "A friend reading your invitation needs to find the time and meeting place at a glance. Try two kinds of line break, then lay out a notice with the details and a packing list."
+    },
+    "examples": [
+      {
+        "id": "two-lines",
+        "title": {
+          "zh": "同样两行字，哪里会换行？",
+          "en": "Where will the line break?"
+        },
+        "body": {
+          "zh": "下面按顺序放入了 CommonMark 的两个小例子。第一组只在源码里回车，本页预览把两个词排在一行。第二组在 `foo` 末尾多了一个反斜杠，`baz` 就会另起一行。两组之间的空行则开始了新段落。",
+          "en": "Compare these two examples from CommonMark. In the first pair the source wraps after `foo`. This preview shows both words on one line. The backslash in the second pair puts `baz` on a line of its own. The blank line between pairs starts a new paragraph."
+        },
+        "source": {
+          "zh": "foo\nbaz\n\nfoo\\\nbaz",
+          "en": "foo\nbaz\n\nfoo\\\nbaz"
+        }
+      },
+      {
+        "id": "invitation",
+        "title": {
+          "zh": "把时间和地点排在一起",
+          "en": "Keep the time and place together"
+        },
+        "body": {
+          "zh": "时间和地点是同一组信息，让它们各占一行。集合地点后面空一行，再写迟到时怎么办。要携带的物品各占一项，以后临时多带一本书，只要加一行。",
+          "en": "Put the time and place on consecutive lines. Leave a blank line after the address so a late arrival can pick out the instructions. Give each thing to bring its own bullet so you can add another book later."
+        },
+        "source": {
+          "zh": "# 周六读书会\n\n周六 14:00\\\n东门书店二楼，靠窗长桌\n\n晚到的朋友请直接上楼。\n\n## 随身带\n\n- 这周读的书\n- 一张写着问题的纸条",
+          "en": "# Saturday book club\n\nSaturday, 2 pm\\\nEast Gate Books, upstairs at the window table\n\nIf you arrive late, come straight upstairs.\n\n## Bring along\n\n- This week’s book\n- A slip of paper with one question"
+        }
+      }
+    ],
+    "exercise": {
+      "zh": "在 Nomo 的「显示 → 双栏」里把通知放进源码栏。先删掉时间后的反斜杠，再在时间和地址之间加一个空行。比较这两种间距，最后把时间和地址恢复成紧挨着的两行。",
+      "en": "Open **View → Split view** in Nomo and put the notice in the source pane. Remove the backslash after the time, then add a blank line between the time and address. Compare the spacing and restore the two closely spaced lines."
+    },
+    "sources": [
+      {
+        "author": "John MacFarlane",
+        "title": "CommonMark Spec 0.31.2 · Example 648 (soft line break)",
+        "url": "https://spec.commonmark.org/0.31.2/#example-648"
+      },
+      {
+        "author": "John MacFarlane",
+        "title": "CommonMark Spec 0.31.2 · Example 634 (hard line break)",
+        "url": "https://spec.commonmark.org/0.31.2/#example-634"
+      }
+    ],
+    "related": [
+      "paragraphs",
+      "headings",
+      "bullet-lists",
+      "nomo/editing-modes"
+    ]
+  },
+  {
+    "slug": "lessons/packing-list",
+    "title": {
+      "zh": "把行前清单分成步骤和子项",
+      "en": "Organize a packing list into steps"
+    },
+    "instructions": {
+      "zh": "出门前要依次收拾、称重、出发，充电线和移动电源却可以随手装。用编号表示先后，把可以交换顺序的物品放到同一步下面。",
+      "en": "Packing, weighing your bag and setting off have a natural order. A cable and a power bank can go in either way round. Use numbers for the sequence and bullets for the contents of the bag."
+    },
+    "examples": [
+      {
+        "id": "nest-items",
+        "title": {
+          "zh": "让两件物品归到同一步",
+          "en": "Put two items under one step"
+        },
+        "body": {
+          "zh": "Matt Cone 的列表教程把圆点清单放进编号步骤。这里沿用它的写法，把内容换成行李。看第二步下面的两行，每个短横线都和「装」字的起点对齐。第三步从最左边开始，回到外层。",
+          "en": "Matt Cone’s list tutorial puts a bulleted list inside a numbered one. Here the items are things to pack. Each hyphen starts under the first letter of “Pack” in step two. The final number sits back at the left margin."
+        },
+        "source": {
+          "zh": "1. 查天气\n2. 装随身包\n   - 充电线\n   - 移动电源\n3. 称重",
+          "en": "1. Check the forecast\n2. Pack the day bag\n   - Charging cable\n   - Power bank\n3. Weigh the bag"
+        }
+      },
+      {
+        "id": "continue-step",
+        "title": {
+          "zh": "给称重这一步加一句说明",
+          "en": "Add a paragraph to the weighing step"
+        },
+        "body": {
+          "zh": "如果称重还要交代一个条件，把说明放在该项下面。先空一行，再把说明的开头与「称重」对齐。这样读到第 4 步时，前面的条件仍然属于第 3 步。",
+          "en": "A condition about the weight belongs with the weighing step. Leave a blank line, then line up the first word of the condition with “Weigh”. The reader gets the condition before moving on to step four."
+        },
+        "source": {
+          "zh": "1. 查天气\n2. 装随身包\n   - 充电线\n   - 移动电源\n3. 称重\n\n   超过五公斤，就把水装进小瓶。\n\n4. 出发",
+          "en": "1. Check the forecast\n2. Pack the day bag\n   - Charging cable\n   - Power bank\n3. Weigh the bag\n\n   If it weighs over five kilos, switch to a smaller water bottle.\n\n4. Set off"
+        }
+      }
+    ],
+    "exercise": {
+      "zh": "打开双栏，在源码里给「移动电源」后面加一个同层的「耳机」。再把称重说明行首的三个空格删掉，看看它移到了哪里。补回空格后，清单应有四个外层步骤，第二步有三件物品，第三步有一段说明。",
+      "en": "In split view, add headphones at the same level as the power bank. Remove the three leading spaces before the weight condition and see where it goes. Restore them. You should have four main steps, three items under step two and a paragraph under step three."
+    },
+    "sources": [
+      {
+        "author": "© Matt Cone",
+        "title": "Markdown Guide · Adding Elements in Lists",
+        "url": "https://www.markdownguide.org/basic-syntax/#adding-elements-in-lists"
+      },
+      {
+        "author": "John MacFarlane",
+        "title": "CommonMark Spec 0.31.2 · §5.2 List items",
+        "url": "https://spec.commonmark.org/0.31.2/#list-items"
+      }
+    ],
+    "related": [
+      "ordered-lists",
+      "bullet-lists",
+      "nomo/editing-modes"
+    ]
+  },
+  {
+    "slug": "lessons/reading-note",
+    "title": {
+      "zh": "写一则能找回出处的读书摘记",
+      "en": "Keep a reading note with its source"
+    },
+    "instructions": {
+      "zh": "摘下一句话时，给以后重读的自己留一条回到原文的路。下面先把作者的原话和自己的想法分成两段，再让两处不同的文字都能链回原文。",
+      "en": "Keep the author’s words and your own response together in a reading note. A link in each place can send you back to the passage without repeating a long address."
+    },
+    "examples": [
+      {
+        "id": "quotation",
+        "title": {
+          "zh": "把摘录和自己的批注分开",
+          "en": "Mark where the quotation ends"
+        },
+        "body": {
+          "zh": "这段摘录取自 John MacFarlane 对 Markdown 的定义，中文为节译。摘录行开头有一个 `>`，批注前留一行空白。预览里引用边线应在「我的理解」之前结束。",
+          "en": "This excerpt comes from John MacFarlane’s definition of Markdown. Start the quotation with `>` and leave a blank line before adding your response. The quote border should end above “My note”."
+        },
+        "source": {
+          "zh": "> Markdown 是一种用纯文本编写结构化文档的格式……\n\n我的理解：在记事本里打开一篇笔记，也能从井号和空行认出它的章节。",
+          "en": "> Markdown is a plain text format for writing structured documents…\n\nMy note: Even in a plain text editor, I can pick out sections by their hashes and blank lines."
+        }
+      },
+      {
+        "id": "shared-reference",
+        "title": {
+          "zh": "让两处文字指向同一份原文",
+          "en": "Send two links to the same passage"
+        },
+        "body": {
+          "zh": "照 Markdown Guide 的引用式链接写法，第一对方括号写读者看到的字，第二对写一个自选标签。下面两处共用 `spec`。在文末空一行，写一次 `[spec]:` 和网址。预览中可以看到两处链接，定义行会隐去。",
+          "en": "In the reference-link form taught by the Markdown Guide, the first brackets hold the visible words. The second brackets name a label of your choice. Both links here use `spec`. After a blank line at the end, write `[spec]:` and the address once. The preview shows two links and omits the definition line."
+        },
+        "source": {
+          "zh": "# 读 CommonMark\n\n> Markdown 是一种用纯文本编写结构化文档的格式……\n\n摘自 John MacFarlane 的[规范导言][spec]（节译）。\n\n我的理解：把笔记存成纯文本，换个编辑器也能看出章节。下次想再读一遍[这段定义][spec]。\n\n[spec]: https://spec.commonmark.org/0.31.2/#what-is-markdown-",
+          "en": "# Reading CommonMark\n\n> Markdown is a plain text format for writing structured documents…\n\nFrom [the introduction][spec] by John MacFarlane.\n\nMy note: A plain text note keeps its structure when I open it in another editor. Come back to [this definition][spec] next time.\n\n[spec]: https://spec.commonmark.org/0.31.2/#what-is-markdown-"
+        }
+      }
+    ],
+    "exercise": {
+      "zh": "把正文第一处 `[spec]` 改成 `[book]`，暂时保留文末的定义。对照预览，只有改过标签的那处会露出方括号。恢复 `spec` 后，试着只改第一对方括号里的文字，两处链接仍指向同一个网址。",
+      "en": "Change the first link’s label from `[spec]` to `[book]`, leaving the definition alone. Look for the brackets that reappear at just that link. Restore `spec`, then edit only the visible words in the first pair of brackets. Both links should still lead to the same address."
+    },
+    "sources": [
+      {
+        "author": "John MacFarlane",
+        "title": "CommonMark Spec 0.31.2 · §1.1 What is Markdown?",
+        "url": "https://spec.commonmark.org/0.31.2/#what-is-markdown-"
+      },
+      {
+        "author": "© Matt Cone",
+        "title": "Markdown Guide · Reference-style Links",
+        "url": "https://www.markdownguide.org/basic-syntax/#reference-style-links"
+      }
+    ],
+    "related": [
+      "quotes",
+      "links",
+      "footnotes"
+    ]
+  },
+  {
+    "slug": "lessons/expense-table",
+    "title": {
+      "zh": "做一张对得上收据的费用表",
+      "en": "Match an expense table to its receipts"
+    },
+    "instructions": {
+      "zh": "活动结束后，留下项目、票据编号和金额。把金额靠右排，核对个位和十位会容易一些。有张联票的编号印成 A|B，那条竖线也要照录。",
+      "en": "After an outing, record what you paid for, the receipt code and the amount. Right-align the amounts so their digits line up. One ticket is printed with the code A|B, including the vertical bar."
+    },
+    "examples": [
+      {
+        "id": "align-amounts",
+        "title": {
+          "zh": "在分隔行设置金额对齐",
+          "en": "Set the alignment for the amounts"
+        },
+        "body": {
+          "zh": "Markdown Guide 的表格示例用冒号设定列的对齐方式。这里项目靠左，编号居中，金额靠右。找一找第二行里冒号的位置。即使删掉单元格里用于排版的多余空格，各列的对齐方式也一样。",
+          "en": "The alignment example in the Markdown Guide places colons in the divider row. Here the item sits on the left, the code in the centre and the amount on the right. Look for the colons in the second line. Trimming padding spaces around the words leaves the alignment intact."
+        },
+        "source": {
+          "zh": "| 项目 | 票据编号 | 金额（元） |\n| :--- | :---: | ---: |\n| 车票 | T7 | 8 |\n| 门票 | M2 | 36 |",
+          "en": "| Item | Receipt | Amount (CNY) |\n| :--- | :---: | ---: |\n| Bus | T7 | 8 |\n| Admission | M2 | 36 |"
+        }
+      },
+      {
+        "id": "literal-pipe",
+        "title": {
+          "zh": "把票面上的竖线留在同一格",
+          "en": "Keep the bar inside the receipt code"
+        },
+        "body": {
+          "zh": "给联票加一行。表格用 `|` 划分单元格，编号中间要写 `\\|` 才能保留票面上的符号。这是 GitHub Flavored Markdown 表格规范示例 200 处理的情况。看预览时，先数三列，再核对最后一笔的编号和金额。",
+          "en": "Add the combined ticket. A pipe normally separates table cells. Use `\\|` inside the ticket code to keep the printed character, as in example 200 of the GitHub Flavored Markdown specification. Count the three columns in the preview, then check the final code and amount."
+        },
+        "source": {
+          "zh": "| 项目 | 票据编号 | 金额（元） |\n| :--- | :---: | ---: |\n| 车票 | T7 | 8 |\n| 门票 | M2 | 36 |\n| 联票 | A\\|B | 12 |",
+          "en": "| Item | Receipt | Amount (CNY) |\n| :--- | :---: | ---: |\n| Bus | T7 | 8 |\n| Admission | M2 | 36 |\n| Combined ticket | A\\|B | 12 |"
+        }
+      }
+    ],
+    "exercise": {
+      "zh": "在源码里删掉 A 和竖线之间的反斜杠，看看金额那一格变成了什么。补回反斜杠后，编号应完整显示为 `A|B`，同一行的金额为 12。最后自己加一行「合计」，三张票应是 56 元。",
+      "en": "In the source, remove the backslash between A and the pipe. What appears in the amount column? Restore it. You should see `A|B` and 12 in the same row. Add a total row yourself. The three receipts add up to 56 CNY."
+    },
+    "sources": [
+      {
+        "author": "© Matt Cone",
+        "title": "Markdown Guide · Alignment",
+        "url": "https://www.markdownguide.org/extended-syntax/#alignment"
+      },
+      {
+        "author": "GitHub",
+        "title": "GitHub Flavored Markdown Spec · Example 200",
+        "url": "https://github.github.com/gfm/#example-200"
+      }
+    ],
+    "related": [
+      "tables",
+      "escaping"
+    ]
+  },
+  {
+    "slug": "lessons/document-markdown",
+    "title": {
+      "zh": "在教程里原样展示 Markdown",
+      "en": "Show Markdown source inside a tutorial"
+    },
+    "instructions": {
+      "zh": "想教别人写代码块，就得把开头和结尾的三个反引号也印出来。下面从 CommonMark 的一个原例开始，写一段可以发给同事的 Markdown 说明。",
+      "en": "To teach someone to write a code block, you need the opening and closing backticks to appear on the page. Start with a short example from CommonMark, then use it to write instructions a colleague can copy."
+    },
+    "examples": [
+      {
+        "id": "count-fences",
+        "title": {
+          "zh": "数一数哪一行结束了代码块",
+          "en": "Count the marks that close the block"
+        },
+        "body": {
+          "zh": "这是 CommonMark 示例 124。第一行有四个反引号，第三行只有三个，所以这三个会出现在预览里。最后一行有六个，足以结束这一块。自己写时，开头和结尾用同样多的反引号，检查起来更方便。",
+          "en": "This is CommonMark example 124. Four backticks open the block. The three on the third line show up in the preview because the block is still open. Six on the last line are enough to close it. When writing your own example, matching the opening and closing lengths makes them easier to check."
+        },
+        "source": {
+          "zh": "````\naaa\n```\n``````",
+          "en": "````\naaa\n```\n``````"
+        }
+      },
+      {
+        "id": "write-a-tutorial",
+        "title": {
+          "zh": "写一段别人能照抄的说明",
+          "en": "Write instructions someone can copy"
+        },
+        "body": {
+          "zh": "要展示三行现成的 Markdown，就用四个反引号把整段包起来。里面的 `text` 是给读者抄的语言标记。末尾的加粗句子放在外层围栏之后，读者能看出示例到哪里结束。",
+          "en": "Wrap the three lines of sample Markdown in a fence of four backticks. The `text` label belongs to the example your reader will copy. Put the bold instruction after the outer fence so it is clear where the sample ends."
+        },
+        "source": {
+          "zh": "在笔记里输入下面三行：\n\n````\n```text\n集合地点待定\n```\n````\n\n**把集合地点改成实际地址。**",
+          "en": "Type these three lines in your note:\n\n````\n```text\nMeeting place to be decided\n```\n````\n\n**Replace the meeting place with the address.**"
+        }
+      }
+    ],
+    "exercise": {
+      "zh": "把第二个示例放进源码栏，找到加粗句子上方单独成行的四个反引号，删掉其中一个。观察末句的两对星号。补回第四个反引号后，末句应恢复加粗，示例里的两行三个反引号仍然可见。",
+      "en": "Put the second example in the source pane. Shorten just the final four-backtick fence to three and look at the pairs of asterisks around the last sentence. Restore the fourth backtick. The sentence should become bold again while both three-backtick fences remain visible."
+    },
+    "sources": [
+      {
+        "author": "John MacFarlane",
+        "title": "CommonMark Spec 0.31.2 · Example 124",
+        "url": "https://spec.commonmark.org/0.31.2/#example-124"
+      }
+    ],
+    "related": [
+      "inline-code",
+      "code-blocks",
+      "escaping"
+    ]
+  }
+]

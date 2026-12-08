@@ -10,7 +10,12 @@
     return directory.endsWith('/') ? directory : `${directory}/`;
   };
   const pathname = normalizePath(url.pathname);
-  const page = pages.find((item) => item.zh === pathname || item.en === pathname);
+  const pageFor = (path) => {
+    const guide = path.replace(/^\/en\//, '/');
+    if (guide.startsWith('/guide/')) return { zh: guide, en: '/en' + guide };
+    return pages.find((item) => item.zh === path || item.en === path);
+  };
+  const page = pageFor(pathname);
   if (!page) return;
 
   const languageOf = (value) => {
@@ -68,7 +73,8 @@
       document.querySelectorAll('a[href]:not(.nv-language):not(.language-link)').forEach((link) => {
         const target = new URL(link.href, url);
         if (target.origin !== url.origin) return;
-        if (!pages.some((item) => item[language] === normalizePath(target.pathname))) return;
+        const path = normalizePath(target.pathname);
+        if (pageFor(path)?.[language] !== path) return;
         target.searchParams.set('lang', language);
         link.href = target.href;
       });

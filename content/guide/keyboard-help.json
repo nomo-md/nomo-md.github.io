@@ -1,0 +1,60 @@
+[
+  {
+    "slug": "shortcuts",
+    "title": {
+      "zh": "快捷键速查",
+      "en": "Keyboard shortcut reference"
+    },
+    "instructions": {
+      "zh": "按操作查找 Windows、Linux 和 macOS 的默认快捷键。改过键位时，以「设置 → 快捷键」中显示的组合为准。",
+      "en": "Look up the default shortcuts for Windows, Linux and macOS by action. If you have changed a binding, check Settings → Keyboard shortcuts for your current keys."
+    },
+    "procedures": [
+      {
+        "title": {
+          "zh": "第一次用快捷键？试试加粗",
+          "en": "Try a shortcut by making text bold"
+        },
+        "steps": {
+          "zh": [
+            "写下「周五见」，用鼠标拖过「周五」，让这两个字被选中。",
+            "用 Windows 或 Linux，按住 Ctrl，轻按一下 B，然后松开。这就是表里的 Ctrl+B，加号只表示这两个键配合使用。在 Mac 上，按住有 ⌘ 标记的 Command 键，再按 B。",
+            "看一眼文字，只有「周五」变粗了。保留选区再按一次，字就会变回原样。"
+          ],
+          "en": [
+            "Type “See you Friday” and drag across “Friday” to select just that word.",
+            "On Windows or Linux, hold Ctrl, tap B, then release the keys. That is what Ctrl+B means. On a Mac, hold Command (⌘) and tap B instead.",
+            "Look for the bold word. With it still selected, press the shortcut again to return it to normal."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "slug": "shortcuts/customize",
+    "navTitle": { "zh": "自定义快捷键", "en": "Custom shortcuts" },
+    "title": {
+      "zh": "换成自己顺手的按键",
+      "en": "Choose your own keys"
+    },
+    "steps": {
+      "zh": [
+        "打开设置，进入「快捷键」。搜索命令名，或用「已修改」「未分配」筛选。",
+        "点开目标命令，新增组合键或点已有键位重新录制。按下新组合后点击应用。如果出现冲突，换一个组合再试。",
+        "同一命令最多可以保存三个组合键。可以移除其中一个，或恢复该命令的默认绑定。这里列出的是平台默认值，自定义后以你的设置为准。"
+      ],
+      "en": [
+        "Open Settings, then Keyboard shortcuts. Search by command name or filter the list to modified or unassigned commands.",
+        "Open a command and add a binding or select an existing binding to record again. Press the new combination and apply it. If a conflict is reported, choose another combination.",
+        "Each command can have up to three bindings. Remove an individual binding or restore that command’s defaults. If you change a binding, your setting takes precedence over the defaults listed here."
+      ]
+    },
+    "commands": [
+      "open-settings"
+    ],
+    "instructions": {
+      "zh": "如果一个动作每天都要做，可以给它挑一组好按的键。比如想用键盘给文字加高亮，就在设置里找到「高亮」。",
+      "en": "If you do something often, give it a key combination that is easy to remember. For instance, look up Highlight in Settings to choose keys for highlighting text."
+    }
+  }
+]

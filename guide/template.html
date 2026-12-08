@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="{{LANG}}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{DOCUMENT_TITLE}}</title>
+    <meta name="description" content="{{DESCRIPTION}}">
+    <link rel="canonical" href="https://nomo-md.pages.dev{{PATH}}">
+    <link rel="alternate" hreflang="zh-CN" href="https://nomo-md.pages.dev{{ZH_PATH}}">
+    <link rel="alternate" hreflang="en" href="https://nomo-md.pages.dev{{EN_PATH}}">
+    <link rel="icon" href="/assets/nomo-logo.png">
+    <meta name="theme-color" content="#0d1117" data-dark="#0d1117" data-light="#ffffff">
+    <script src="{{THEME_JS}}"></script>
+    <script src="/navigation.js"></script>
+    <script src="/language.js"></script>
+    <link rel="stylesheet" href="/fonts.css">
+    <link rel="stylesheet" href="{{SITE_CSS}}">
+    <link rel="stylesheet" href="{{GUIDE_CSS}}">
+  </head>
+  <body class="guide-page">
+    <a class="skip-link" href="#main">{{SKIP}}</a>
+    <header class="site-header">
+      <div class="nav-shell">
+        <a class="brand" href="{{HOME}}" aria-label="{{HOME_LABEL}}">
+          <img src="/assets/nomo-logo.png" width="32" height="32" alt="">
+          <span translate="no">Nomo</span>
+        </a>
+        <nav class="nav-links" id="site-navigation" aria-label="{{SITE_NAV}}">
+          <a href="{{HOME}}">{{PRODUCT}}</a>
+          <a href="{{HOME}}#nv-features">{{FEATURES}}</a>
+          <a aria-current="location" href="{{GUIDE_ROOT}}">{{GUIDE_LABEL}}</a>
+          <a href="/releases/">{{RELEASES}}</a>
+          <a href="https://github.com/nomo-md/nomo" target="_blank" rel="noreferrer noopener">GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
+        <div class="nav-actions">
+          <button class="site-theme-toggle" type="button" hidden></button>
+          <a class="language-link" href="{{OTHER_PATH}}" lang="{{OTHER_LANG}}" hreflang="{{OTHER_LANG}}" aria-label="{{LANGUAGE_LABEL}}">{{LANGUAGE}}</a>
+          <a class="button button-small nav-download" href="{{HOME}}download/" aria-label="{{DOWNLOAD_LONG}}"><span class="nav-label-long">{{DOWNLOAD_LONG}}</span><span class="nav-label-short">{{DOWNLOAD}}</span></a>
+          <button class="nav-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="{{OPEN_NAV}}" data-open-label="{{OPEN_NAV}}" data-close-label="{{CLOSE_NAV}}" hidden><span></span><span></span></button>
+        </div>
+      </div>
+    </header>
+    <div class="guide-shell">
+      <aside class="guide-sidebar">
+        <div class="guide-sidebar-header">
+          <p class="guide-directory-title">{{CONTENTS}}</p>
+          <button class="guide-sidebar-toggle" type="button" hidden aria-controls="handbook-directory"
+            aria-expanded="true" aria-label="{{COLLAPSE_DIRECTORY}}" data-collapse-label="{{COLLAPSE_DIRECTORY}}" data-expand-label="{{EXPAND_DIRECTORY}}"></button>
+        </div>
+        <details class="guide-directory" id="handbook-directory" open>
+          <summary>{{CONTENTS}}</summary>
+          <nav aria-label="{{CONTENTS}}">
+            {{DIRECTORY}}
+          </nav>
+        </details>
+      </aside>
+      <main class="guide-reading" id="main" tabindex="-1">
+        <header class="guide-intro">
+          {{BREADCRUMBS}}
+          <h1>{{TITLE}}</h1>
+          {{LEAD}}
+        </header>
+        {{OUTLINE}}
+        <article class="{{ARTICLE_CLASS}}" aria-label="{{TITLE}}">
+          {{ARTICLE}}
+          <nav class="guide-pagination" aria-label="{{BROWSE}}">{{PAGINATION}}</nav>
+        </article>
+      </main>
+    </div>
+    <script src="/script.js" defer></script>
+    <script src="{{GUIDE_JS}}" defer></script>
+  </body>
+</html>

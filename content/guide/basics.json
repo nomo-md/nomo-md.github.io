@@ -1,0 +1,288 @@
+[
+  {
+    "slug": "paragraphs",
+    "related": ["lessons/event-notice"],
+    "navTitle": { "zh": "段落与换行", "en": "Paragraphs and breaks" },
+    "title": {
+      "zh": "另起一段，还是只换一行？",
+      "en": "Start a paragraph or just a new line"
+    },
+    "instructions": {
+      "zh": "写信时，收件地址常占两行，正文则另起一段。用 Markdown 写，在两段之间空一整行。想让地址的两行紧挨着，就在第一行末尾敲两次空格，再换行。",
+      "en": "In a letter, the address might take two lines, with the message in a new paragraph underneath. Leave a blank line to start a paragraph. To keep the address lines together, type two spaces at the end of the first line before starting the next."
+    },
+    "source": {
+      "zh": "收件地址  \n一楼服务台\n\n请在周五前寄出。",
+      "en": "Delivery address  \nGround floor reception\n\nPlease ship by Friday."
+    },
+    "tip": {
+      "zh": "示例第一行末尾有两个空格，复制源码时会一起保留。在 Nomo 的语义编辑里，Enter 另起一段，Shift+Enter 可以把地址分成同一段里的两行。",
+      "en": "The first line ends in two spaces, which are included when you copy the example. In Nomo’s formatted editor, Enter starts another paragraph. Shift+Enter puts the second address line in the same paragraph."
+    },
+    "commands": [
+      "newline",
+      "soft-break",
+      "paragraph-before",
+      "paragraph-after"
+    ],
+    "exercise": {
+      "zh": "把「一楼服务台」改成自己的地址，保留后面的空行。看看正文和地址之间留下了多少空隙。",
+      "en": "Replace “Ground floor reception” with your address. Keep the empty line after it and look at the gap before the message."
+    }
+  },
+  {
+    "slug": "bold",
+    "navTitle": { "zh": "加粗", "en": "Bold" },
+    "title": {
+      "zh": "把重点加粗",
+      "en": "Make a few words bold"
+    },
+    "instructions": {
+      "zh": "一行里最重要的是哪几个字？比如要提醒别人交稿的时间，就把「周五前」圈出来：它前后各写两个星号，中间的字就会变粗。",
+      "en": "Which words should catch the reader’s eye? If the deadline matters, put two asterisks right before and after “by Friday”. Those words will appear in bold."
+    },
+    "source": {
+      "zh": "请在**周五前**提交。",
+      "en": "Submit this **by Friday**."
+    },
+    "tip": {
+      "zh": "先选中已有文字，再按加粗快捷键。保留选区再按一次即可移除加粗。",
+      "en": "Select existing text and use the bold shortcut. Use it again with the selection still active to remove the formatting."
+    },
+    "commands": [
+      "bold"
+    ],
+    "exercise": {
+      "zh": "把例子里的 `**周五前**` 改成 `**今天**`，看看变粗的是哪两个字。",
+      "en": "Change `**by Friday**` to `**today**`. Only the word inside the marks should be bold."
+    }
+  },
+  {
+    "slug": "italic",
+    "navTitle": { "zh": "斜体", "en": "Italics" },
+    "title": {
+      "zh": "让几个字倾斜",
+      "en": "Put a few words in italics"
+    },
+    "instructions": {
+      "zh": "想让片名跟旁边的文字看起来有点不同？在它前后各打一个星号，里面的字就会斜过来。这种写法叫斜体。",
+      "en": "To make a film title stand out from the surrounding sentence, put one asterisk just before it and one just after it. It will appear in italics."
+    },
+    "source": {
+      "zh": "片名是 *春天的信*。",
+      "en": "The film is called *Letters from Spring*."
+    },
+    "tip": {
+      "zh": "在 Nomo 中先选中文字，再按斜体快捷键。要同时加粗和倾斜，可以在文字两侧各写三个星号，如 ***重点***。",
+      "en": "Select text in Nomo and apply italics. For bold italics, use three asterisks on each side, as in ***important***."
+    },
+    "commands": [
+      "italic"
+    ],
+    "exercise": {
+      "zh": "把 `*春天的信*` 换成一部你喜欢的电影，保留两端的星号。",
+      "en": "Replace the title in `*Letters from Spring*` with a film you like. Keep the asterisks."
+    }
+  },
+  {
+    "slug": "quotes",
+    "related": ["lessons/reading-note"],
+    "navTitle": { "zh": "引用", "en": "Quotations" },
+    "title": {
+      "zh": "引用别人说的话",
+      "en": "Quote someone’s words"
+    },
+    "instructions": {
+      "zh": "想把别人说的话从自己的话里分出来？在那行开头打一个大于号 > 和一个空格。读者就会看到一段单独排出来的引文。",
+      "en": "To set someone else’s words apart from your own, type a greater-than sign (>) and a space at the start of their line. It will appear as a separate quotation."
+    },
+    "source": {
+      "zh": "> 门开着。\n>\n> 请进来坐坐。",
+      "en": "> The door is open.\n>\n> Come in and sit down."
+    },
+    "tip": {
+      "zh": "引用里要另起一段，可以在中间保留一行单独的 >。在 Nomo 中也可以把光标放在段落内，再按引用快捷键。",
+      "en": "For a new paragraph inside the quote, leave a line containing just >. In Nomo, you can also apply the quote command with the cursor in a paragraph."
+    },
+    "commands": [
+      "quote"
+    ],
+    "exercise": {
+      "zh": "在引文后空一行，写下你自己的感想。这一行开头留空，它就回到普通正文。",
+      "en": "Leave a blank line after the quotation and add your own comment. Leave off the > so your comment appears as regular text."
+    }
+  },
+  {
+    "slug": "ordered-lists",
+    "related": ["lessons/packing-list"],
+    "navTitle": { "zh": "有序列表（编号）", "en": "Numbered lists" },
+    "title": {
+      "zh": "给步骤排上号",
+      "en": "Number the steps"
+    },
+    "instructions": {
+      "zh": "茶要先烧水，再放茶叶。像这样有先后顺序的事，每一步单独一行，先写数字、英文句点和一个空格，再写要做什么。这样的清单叫有序列表。",
+      "en": "When making tea, you boil water before adding the leaves. For steps that go in order, start each line with a number, a period and a space. This makes a numbered list."
+    },
+    "source": {
+      "zh": "1. 烧开水\n2. 放入茶叶\n3. 等待两分钟",
+      "en": "1. Boil water\n2. Add tea leaves\n3. Wait two minutes"
+    },
+    "tip": {
+      "zh": "写完一步按 Enter，Nomo 会接着编号。想给已经写好的段落加编号，把光标放进那一段，再按「有序列表」快捷键。",
+      "en": "Press Enter after a step and Nomo adds the next number. To number a paragraph you have already written, place the cursor in it and use the Ordered list shortcut."
+    },
+    "commands": [
+      "ordered-list",
+      "indent",
+      "outdent"
+    ],
+    "exercise": {
+      "zh": "在最后一步按 Enter，接着写「倒入杯中」。看看新的一行排到了第几步。",
+      "en": "Press Enter after the last step and type “Pour into a cup”. Check the number on the new line."
+    }
+  },
+  {
+    "slug": "links",
+    "related": ["lessons/reading-note"],
+    "navTitle": { "zh": "链接", "en": "Links" },
+    "title": {
+      "zh": "插入和打开链接",
+      "en": "Insert and open a link"
+    },
+    "instructions": {
+      "zh": "把显示的文字放在方括号里，网址放进紧跟着的圆括号。下方示例会把「Nomo 官网」连到网站首页。",
+      "en": "Put the link text in square brackets and the address in parentheses immediately after it. The example links “Nomo website” to the home page."
+    },
+    "source": {
+      "zh": "到 [Nomo 官网](https://nomo-md.pages.dev/) 下载编辑器。",
+      "en": "Download the editor from the [Nomo website](https://nomo-md.pages.dev/)."
+    },
+    "tip": {
+      "zh": "在 Nomo 编辑区，按住 Ctrl（macOS 用 ⌘）并单击链接即可打开，也可以右键选择「打开链接」。单独单击文字可以继续编辑。",
+      "en": "In the Nomo editor, hold Ctrl (⌘ on macOS) and click the link to open it, or right-click and choose “Open link”. A regular click lets you edit the text."
+    },
+    "commands": [
+      "menu-link"
+    ],
+    "exercise": {
+      "zh": "把 `会议记录.md` 和这篇笔记保存在同一文件夹。在笔记中输入 `[查看会议记录](会议记录.md)`，再用 Ctrl 或 ⌘ 单击，打开那篇文档。",
+      "en": "Save `meeting.md` in the same folder as this note. Type `[Open meeting notes](meeting.md)` in the note, then Ctrl-click or ⌘-click the link to open that document."
+    }
+  },
+  {
+    "slug": "images",
+    "navTitle": { "zh": "图片", "en": "Images" },
+    "title": {
+      "zh": "用相对路径引用图片",
+      "en": "Reference an image with a relative path"
+    },
+    "instructions": {
+      "zh": "手写图片标记时，把说明放在方括号里，把图片相对这篇笔记的路径放在圆括号里。下面的笔记和 nomo-logo.png 在同一个文件夹。",
+      "en": "To write an image reference, put its description in square brackets and its path relative to the note in parentheses. Here, nomo-logo.png is in the same folder as the note."
+    },
+    "source": {
+      "zh": "![Nomo 图标](nomo-logo.png)",
+      "en": "![Nomo icon](nomo-logo.png)"
+    },
+    "tip": {
+      "zh": "换成自己的图片时，文件名和扩展名也要一起换。放在 images 子目录时，写 images/nomo-logo.png。",
+      "en": "Replace the file name and extension with those of your own image. If it is in an images folder, use images/nomo-logo.png."
+    },
+    "commands": [
+      "insert-image"
+    ],
+    "preview": {
+      "zh": "<img class=\"sample-icon\" src=\"/assets/nomo-logo.png\" alt=\"Nomo 图标\" width=\"56\" height=\"56\">",
+      "en": "<img class=\"sample-icon\" src=\"/assets/nomo-logo.png\" alt=\"Nomo icon\" width=\"56\" height=\"56\">"
+    },
+    "exercise": {
+      "zh": "把自己的照片和笔记放在同一文件夹，把示例里的文件名改成照片的完整名字。",
+      "en": "Put a photo next to your note and replace the example file name with the exact name of your photo."
+    },
+    "related": [
+      "nomo/insert-images"
+    ]
+  },
+  {
+    "slug": "inline-code",
+    "related": ["lessons/document-markdown"],
+    "navTitle": { "zh": "行内代码", "en": "Inline code" },
+    "title": {
+      "zh": "原样显示一小段代码",
+      "en": "Show a short piece of code"
+    },
+    "instructions": {
+      "zh": "想教别人原样输入一条命令？在命令两边各放一个反引号 `。这段文字会单独排出来，里面的星号等符号也会照原样保留。",
+      "en": "To show a command exactly as someone should type it, put a backtick (`) on each side. The command stands out and marks such as asterisks inside it are kept as written."
+    },
+    "source": {
+      "zh": "运行 `git status` 检查工作区。",
+      "en": "Run `git status` to check the working tree."
+    },
+    "tip": {
+      "zh": "反引号是 `，与英文单引号 ' 不同。要显示一段本身含有反引号的代码，可以在两端各用两个反引号。",
+      "en": "A backtick (`) is different from an apostrophe ('). To display code that already contains a backtick, use two backticks at each end."
+    },
+    "commands": [
+      "inline-code"
+    ],
+    "exercise": {
+      "zh": "把示例里的命令换成 `**你好**`，外层的反引号留着。你会看到星号本身。",
+      "en": "Replace the command with `**hello**`, keeping the outer backticks. The asterisks themselves should be visible."
+    }
+  },
+  {
+    "slug": "rules",
+    "navTitle": { "zh": "分隔线", "en": "Horizontal rules" },
+    "title": {
+      "zh": "在两段之间画条线",
+      "en": "Draw a line between sections"
+    },
+    "instructions": {
+      "zh": "日记写完了，想在下方另加一条附记？空一行，单独写三个短横线 ---，再空一行写附记。中间就会出现一条横线。",
+      "en": "Finished a journal entry and want to add a postscript? Leave a blank line, type three hyphens (---) on their own line, then leave another blank line before the postscript. A rule appears between the two parts."
+    },
+    "source": {
+      "zh": "正文到这里结束。\n\n---\n\n附记",
+      "en": "End of the article.\n\n---\n\nPostscript"
+    },
+    "tip": {
+      "zh": "紧贴上一行文字的三个短横线可能会把那行变成二级标题。空行可以让用途更明确。",
+      "en": "Three hyphens directly below a line of text can turn it into a level-two heading. A blank line removes the ambiguity."
+    },
+    "commands": [
+      "insert-rule"
+    ],
+    "exercise": {
+      "zh": "把「附记」换成自己的补充说明，把横线上下的空行留下。",
+      "en": "Replace “Postscript” with a note of your own. Keep the blank lines on both sides of the rule."
+    }
+  },
+  {
+    "slug": "escaping",
+    "related": ["lessons/document-markdown", "lessons/expense-table"],
+    "navTitle": { "zh": "显示原符号", "en": "Literal punctuation" },
+    "title": {
+      "zh": "让星号、井号照原样显示",
+      "en": "Show an asterisk or hash sign"
+    },
+    "instructions": {
+      "zh": "如果你真的想写出 * 这个符号，可以在它前面加一个反斜杠 \\。这相当于告诉编辑器「把下一个符号当作普通文字」。这种写法叫转义。",
+      "en": "If you want to show an actual * character, put a backslash (\\) right before it. This tells the editor to treat the next character as ordinary text. The name for this is escaping."
+    },
+    "source": {
+      "zh": "\\*这句话两边有星号\\*\n\n\\# 这行以井号开头",
+      "en": "\\*These asterisks are visible\\*\n\n\\# This line starts with a hash"
+    },
+    "tip": {
+      "zh": "要展示整段 Markdown 写法，通常用行内代码或代码块更方便。转义单个符号时，在源码中直接输入即可。",
+      "en": "Use inline code or a code block when showing a longer Markdown example. To escape one character, type the backslash directly in the source."
+    },
+    "commands": [],
+    "exercise": {
+      "zh": "在写着井号的那行去掉反斜杠，再看看它怎样从普通文字变为标题。",
+      "en": "Remove the backslash from the line that begins with a hash and watch the line turn into a heading."
+    }
+  }
+]

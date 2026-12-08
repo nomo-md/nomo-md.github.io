@@ -4,6 +4,7 @@ import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import MarkdownIt from 'markdown-it';
+import { buildGuide } from './build-guide.mjs';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outputRoot = path.join(projectRoot, 'dist');
@@ -408,11 +409,15 @@ async function main() {
     cp(path.join(projectRoot, 'motion.js'), path.join(outputRoot, 'motion.js')),
     cp(path.join(projectRoot, 'motion.css'), path.join(outputRoot, 'motion.css')),
     cp(path.join(projectRoot, 'robots.txt'), path.join(outputRoot, 'robots.txt')),
-    cp(path.join(projectRoot, 'sitemap.xml'), path.join(outputRoot, 'sitemap.xml')),
     ...mirroredAssets.map((asset) =>
       downloadAsset(asset, path.join(outputRoot, 'downloads', latestRelease.tag_name, asset.name)),
     ),
   ]);
+
+  const guidePaths = await buildGuide(projectRoot, outputRoot);
+  const sitemap = await readFile(path.join(projectRoot, 'sitemap.xml'), 'utf8');
+  const guideEntries = guidePaths.map(url => `  <url><loc>https://nomo-md.pages.dev${url}</loc></url>`);
+  await writeFile(path.join(outputRoot, 'sitemap.xml'), sitemap.replace('</urlset>', guideEntries.join('\n') + '\n</urlset>'), 'utf8');
 
   if (redirectedAssets.length) {
     const redirects = redirectedAssets.map((asset) => {

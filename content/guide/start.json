@@ -1,0 +1,140 @@
+[
+  {
+    "slug": "markdown",
+    "navTitle": { "zh": "Markdown 入门", "en": "Getting started with Markdown" },
+    "title": {
+      "zh": "什么是 Markdown？",
+      "en": "What is Markdown?"
+    },
+    "instructions": {
+      "zh": "Markdown 用普通文本里的符号表示标题、列表等格式。比如给一行文字加上井号和空格，就能把它写成标题。",
+      "en": "Markdown uses characters in plain text to mark headings, lists and other formatting. A hash and a space at the start of a line turn it into a heading."
+    },
+    "comparison": {
+      "zh": "周末采购",
+      "en": "Weekend shopping"
+    },
+    "explanation": {
+      "zh": "切换下面两种写法，看看同样的四个字在 Nomo 的语义编辑里会怎样显示。",
+      "en": "Switch between the two versions to see how the same words appear in Nomo’s formatted editor."
+    },
+    "notes": [
+      {
+        "title": {
+          "zh": "文件名里的 .md 是什么意思？",
+          "en": "What does .md mean in a file name?"
+        },
+        "body": {
+          "zh": "`购物单.md` 是一个文件名。「购物单」是你起的名字，后面的 `.md` 表示里面是用 Markdown 写的文字。用记事本打开，你能看到 `# 周末采购`。用 Nomo 阅读，你会看到排好的标题。它们读的是同一份文件。",
+          "en": "`shopping.md` is a file name. You choose the name `shopping`, and the ending `.md` means it holds Markdown text. Open it in a plain text editor to see `# Weekend shopping`. Read it in Nomo to see the heading. Both apps are reading the same file."
+        }
+      }
+    ],
+    "related": [
+      "first-note",
+      "lessons/event-notice",
+      "syntax"
+    ]
+  },
+  {
+    "slug": "headings",
+    "related": ["lessons/event-notice"],
+    "navTitle": { "zh": "标题", "en": "Headings" },
+    "title": {
+      "zh": "一级到六级标题",
+      "en": "Heading levels one through six"
+    },
+    "instructions": {
+      "zh": "行首用一个井号加空格写一级标题，两个井号加空格写二级标题，最多六级。同一层级的章节使用相同数量的井号。",
+      "en": "Start a line with one hash and a space for a level-one heading, two for level two, up to six. Use the same number for sections at the same level."
+    },
+    "source": {
+      "zh": "# 会议记录\n\n## 待办事项",
+      "en": "# Meeting notes\n\n## Action items"
+    },
+    "tip": {
+      "zh": "打开大纲，点标题就能跳到对应章节。",
+      "en": "Open the outline and click a heading to jump to that section."
+    },
+    "exercise": {
+      "zh": "在「待办事项」下面加上 `### 本周`，看看它在大纲中的层级。",
+      "en": "Add `### This week` under “Action items” and check its level in the outline."
+    },
+    "commands": [
+      "heading-1",
+      "heading-2",
+      "heading-3",
+      "heading-4",
+      "heading-5",
+      "heading-6",
+      "paragraph",
+      "promote-heading",
+      "demote-heading"
+    ]
+  },
+  {
+    "slug": "bullet-lists",
+    "related": ["lessons/packing-list", "lessons/event-notice"],
+    "navTitle": { "zh": "无序列表", "en": "Bullet lists" },
+    "title": {
+      "zh": "写一列项目和子项",
+      "en": "Write a list with nested items"
+    },
+    "instructions": {
+      "zh": "每项单独一行，行首写短横线和空格。如果还要列出项目草图的两个版本，可以把它们写在草图下面，每行开头多留两个空格。",
+      "en": "Start each item on its own line with a hyphen and a space. To list two versions of the project sketch, put them underneath it and add two spaces before each hyphen."
+    },
+    "source": {
+      "zh": "- 会议记录\n- 项目草图\n  - 铅笔初稿\n  - 彩色定稿",
+      "en": "- Meeting notes\n- Project sketch\n  - Pencil draft\n  - Final colour drawing"
+    },
+    "tip": {
+      "zh": "在语义编辑中，写完一项按 Enter 会接着列下一项。在空项再按 Enter，便会回到普通段落。",
+      "en": "In the formatted editor, press Enter after an item to continue the list. Press Enter on an empty item to return to a regular paragraph."
+    },
+    "exercise": {
+      "zh": "在语义编辑里把光标放到「彩色定稿」，按 Shift+Tab。它会与「项目草图」排到同一层。再按 Tab，把它放回草图下面。",
+      "en": "In the formatted editor, place the cursor on “Final colour drawing” and press Shift+Tab. It should line up with “Project sketch”. Press Tab to put it back under the sketch."
+    },
+    "commands": [
+      "bullet-list",
+      "indent",
+      "outdent"
+    ]
+  },
+  {
+    "slug": "first-note",
+    "title": {
+      "zh": "写第一篇笔记",
+      "en": "Write your first note"
+    },
+    "instructions": {
+      "zh": "用一张购物单试一次新建、写作、保存和重新打开。",
+      "en": "Write a short shopping list, save it, then open it again."
+    },
+    "steps": {
+      "zh": [
+        "在 Nomo 主页点「新建」。如果已经打开了文档，按 `Ctrl+N`（macOS 用 `⌘N`）新建。打开「显示」菜单，选「语义编辑」。",
+        "在空白文档中输入 `# 周末采购`，按 Enter 另起一段。输入 `- 苹果`，再按 Enter，下一项会自动出现，直接写「香蕉」。",
+        "按 `Ctrl+S`（macOS 用 `⌘S`），选择容易找到的文件夹，把文件命名为 `购物单.md` 并保存。",
+        "关掉这篇已保存笔记的标签。按 `Ctrl+O`（macOS 用 `⌘O`），从刚才的文件夹打开 `购物单.md`。标题和两项清单都在，可以接着写。"
+      ],
+      "en": [
+        "Click **New** on Home. If a document is already open, press `Ctrl+N` (`⌘N` on macOS) to create another. Choose **View → Semantic**.",
+        "Type `# Weekend shopping` in the blank note and press Enter to start a paragraph. Type `- Apples`, press Enter and type “Bananas” in the next list item.",
+        "Press `Ctrl+S` (`⌘S` on macOS), choose a folder you can find again, name the file `shopping.md` and save it.",
+        "Close the saved note’s tab. Press `Ctrl+O` (`⌘O` on macOS) and open `shopping.md` from the same folder. The heading and both items are there, ready to edit."
+      ]
+    },
+    "source": {
+      "zh": "# 周末采购\n\n- 苹果\n- 香蕉",
+      "en": "# Weekend shopping\n\n- Apples\n- Bananas"
+    },
+    "related": [
+      "nomo/files",
+      "lessons/event-notice",
+      "markdown",
+      "syntax"
+    ]
+  }
+]
