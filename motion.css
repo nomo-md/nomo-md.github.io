@@ -34,7 +34,7 @@
   transition: opacity 300ms;
 }
 #nomo-site .nv-writing-stages .is-current {
-  color: #bad4cd;
+  color: var(--mint);
 }
 #nomo-site .nv-writing-stages .is-current::before { opacity: 1; }
 #nomo-site .nv-motion-link {
@@ -53,12 +53,12 @@
 #nomo-site .nv-writing-track {
   height: 1px;
   margin-top: 14px;
-  background: #afbdcc22;
+  background: var(--line-soft);
 }
 #nomo-site .nv-writing-progress {
   display: block;
   height: 100%;
-  background: #9bbfb3;
+  background: var(--mint);
   transform: scaleX(1);
   transform-origin: left;
 }

@@ -399,6 +399,8 @@ async function main() {
     cp(path.join(projectRoot, 'home.css'), path.join(outputRoot, 'home.css')),
     cp(path.join(projectRoot, 'fonts.css'), path.join(outputRoot, 'fonts.css')),
     cp(path.join(projectRoot, 'product-demo.css'), path.join(outputRoot, 'product-demo.css')),
+    cp(path.join(projectRoot, 'theme.js'), path.join(outputRoot, 'theme.js')),
+    cp(path.join(projectRoot, 'navigation.js'), path.join(outputRoot, 'navigation.js')),
     cp(path.join(projectRoot, 'language.js'), path.join(outputRoot, 'language.js')),
     cp(path.join(projectRoot, 'script.js'), path.join(outputRoot, 'script.js')),
     cp(path.join(projectRoot, 'playground.js'), path.join(outputRoot, 'playground.js')),

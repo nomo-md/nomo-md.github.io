@@ -8,7 +8,9 @@
       name="description"
       content="Nomo is a lightweight, modern Markdown desktop editor. Write with the focus of a document editor while keeping every file as standard Markdown."
     />
-    <meta name="theme-color" content="#26303d" />
+    <meta name="theme-color" content="#202c3a" />
+    <script src="/theme.js"></script>
+    <script src="/navigation.js"></script>
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="zh_CN" />
@@ -73,6 +75,7 @@
           <a href="https://github.com/nomo-md/nomo" target="_blank" rel="noreferrer noopener">GitHub <span aria-hidden="true">↗</span></a>
         </nav>
         <div class="nav-actions">
+          <button class="site-theme-toggle" type="button" hidden></button>
           <a class="language-link" href="/" lang="zh-CN" hreflang="zh-CN" aria-label="Switch to Chinese">中文</a>
           <a class="button button-small nav-download" href="/en/download/" aria-label="Download Nomo"><span class="nav-label-long">Download Nomo</span><span class="nav-label-short">Download</span></a>
           <button class="nav-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Open navigation" data-open-label="Open navigation" data-close-label="Close navigation" hidden><span></span><span></span></button>
