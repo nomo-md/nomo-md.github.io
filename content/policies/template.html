@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="{{LANG}}">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#202c3a">
+    <script src="/theme.js"></script>
+    <script src="/navigation.js"></script>
+    <script src="/language.js"></script>
+    <title>{{TITLE}} · Nomo</title>
+    <meta name="description" content="{{SUMMARY}}">
+    <link rel="canonical" href="https://nomo-md.pages.dev{{PATH}}">
+    <link rel="alternate" hreflang="zh-CN" href="https://nomo-md.pages.dev{{ZH_PATH}}">
+    <link rel="alternate" hreflang="en" href="https://nomo-md.pages.dev{{EN_PATH}}">
+    <link rel="alternate" hreflang="x-default" href="https://nomo-md.pages.dev{{ZH_PATH}}">
+    <link rel="icon" href="/assets/nomo-logo.png">
+    <link rel="stylesheet" href="/fonts.css">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body class="inner-page policy-page">
+    <a class="skip-link" href="#main">{{SKIP}}</a>
+    <header class="site-header">
+      <div class="nav-shell">
+        <a class="brand" href="{{HOME}}">
+          <img src="/assets/nomo-logo.png" width="32" height="32" alt="">
+          <span translate="no">Nomo</span>
+        </a>
+        <nav class="nav-links" id="site-navigation" aria-label="{{SITE_NAV}}">
+          <a href="{{HOME}}">{{PRODUCT}}</a>
+          <a href="{{HOME}}#nv-features">{{FEATURES}}</a>
+          <a href="{{HOME}}guide/">{{HANDBOOK}}</a>
+          <a href="/releases/">{{RELEASES}}</a>
+          <a href="https://github.com/nomo-md/nomo" target="_blank" rel="noreferrer noopener">GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
+        <div class="nav-actions">
+          <button class="site-theme-toggle" type="button" hidden></button>
+          <a class="language-link" href="{{OTHER_PATH}}" lang="{{OTHER_LANG}}" hreflang="{{OTHER_LANG}}" aria-label="{{LANGUAGE_LABEL}}">{{LANGUAGE}}</a>
+          <a class="button button-small nav-download" href="{{HOME}}download/" aria-label="{{DOWNLOAD}} Nomo"><span class="nav-label-long">{{DOWNLOAD}} Nomo</span><span class="nav-label-short">{{DOWNLOAD}}</span></a>
+          <button class="nav-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="{{OPEN_NAV}}" data-open-label="{{OPEN_NAV}}" data-close-label="{{CLOSE_NAV}}" hidden><span></span><span></span></button>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="section-shell" tabindex="-1">
+      <header class="page-hero">
+        <div>
+          <p class="eyebrow">{{UPDATED}} <time datetime="{{DATE}}">{{DISPLAY_DATE}}</time></p>
+          <h1>{{TITLE}}</h1>
+          <p class="page-lede">{{SUMMARY}}</p>
+        </div>
+        <a class="text-link" href="{{RELATED_PATH}}">{{RELATED_TITLE}}</a>
+      </header>
+      <div class="policy-body">
+        <nav class="policy-outline" aria-label="{{CONTENTS}}">
+          <p class="eyebrow">{{CONTENTS}}</p>
+          <ol>{{OUTLINE}}</ol>
+        </nav>
+        <article class="prose" aria-label="{{TITLE}}">
+          {{BODY}}
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-shell">
+        <a class="footer-brand" href="{{HOME}}">
+          <img src="/assets/nomo-logo.png" width="36" height="36" alt="">
+          <span translate="no">Nomo</span>
+        </a>
+        <p>{{CAPTION}}</p>
+        <nav aria-label="{{FOOTER}}">
+          <a href="{{HOME}}privacy/">{{PRIVACY}}</a>
+          <a href="{{HOME}}code-signing/" title="Code signing policy">{{SIGNING}}</a>
+          <a href="https://github.com/nomo-md/nomo/issues">{{ISSUES}}</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

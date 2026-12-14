@@ -372,6 +372,53 @@ async function renderTemplate(sourcePath, destinationPath, replacements) {
   await writeFile(destinationPath, html, 'utf8');
 }
 
+async function buildPolicies() {
+  const directory = path.join(projectRoot, 'content', 'policies');
+  const paths = [];
+  for (const [slug, date] of [['privacy', '2026-12-14'], ['code-signing', '2026-12-14']]) {
+    for (const lang of ['zh', 'en']) {
+      const t = (zh, en) => lang === 'zh' ? zh : en;
+      const home = t('/', '/en/');
+      const url = `${home}${slug}/`;
+      const source = await readFile(path.join(directory, `${slug}.${lang}.md`), 'utf8');
+      const [heading, summary, ...body] = source.trim().split(/\r?\n\r?\n/);
+      if (!heading.startsWith('# ') || !summary || !body[0]?.startsWith('## ')) {
+        throw new Error(`${url} 需要标题、简介和分节正文`);
+      }
+
+      const outline = [];
+      const tokens = markdown.parse(body.join('\n\n'), {});
+      for (const [i, token] of tokens.entries()) {
+        if (token.type !== 'heading_open' || token.tag !== 'h2') continue;
+        const id = `section-${outline.length + 1}`;
+        token.attrSet('id', id);
+        outline.push(`<li><a href="#${id}">${escapeHtml(tokens[i + 1].content)}</a></li>`);
+      }
+      const privacy = t('隐私政策', 'Privacy policy');
+      const signing = t('代码签名政策', 'Code signing policy');
+      await renderTemplate(path.join(directory, 'template.html'), path.join(outputRoot, url, 'index.html'), {
+        LANG: t('zh-CN', 'en'), HOME: home, PATH: url, ZH_PATH: `/${slug}/`, EN_PATH: `/en/${slug}/`,
+        OTHER_PATH: t('/en/', '/') + slug + '/', OTHER_LANG: t('en', 'zh-CN'),
+        LANGUAGE: t('EN', '中文'), LANGUAGE_LABEL: t('Read in English', '切换为中文'),
+        SKIP: t('跳到正文', 'Skip to main content'), SITE_NAV: t('主导航', 'Main navigation'),
+        PRODUCT: t('产品', 'Product'), FEATURES: t('功能', 'Features'), HANDBOOK: t('使用手册', 'Handbook'),
+        RELEASES: t('版本说明', 'Release notes'), DOWNLOAD: t('下载', 'Download'),
+        OPEN_NAV: t('打开导航', 'Open navigation'), CLOSE_NAV: t('收起导航', 'Close navigation'),
+        TITLE: escapeHtml(heading.slice(2)), SUMMARY: escapeHtml(summary),
+        UPDATED: t('更新于', 'Last updated'), DATE: date, DISPLAY_DATE: formatDate(date, t('zh-CN', 'en-US')),
+        CONTENTS: t('本页目录', 'On this page'), OUTLINE: outline.join('\n'),
+        BODY: markdown.renderer.render(tokens, markdown.options, {}),
+        PRIVACY: privacy, SIGNING: signing, RELATED_TITLE: slug === 'privacy' ? signing : privacy,
+        RELATED_PATH: home + (slug === 'privacy' ? 'code-signing/' : 'privacy/'),
+        FOOTER: t('页脚导航', 'Footer navigation'), ISSUES: t('问题反馈', 'Report an issue'),
+        CAPTION: t('让 Markdown 更接近写作本身。', 'A quieter place to write Markdown.'),
+      });
+      paths.push(url);
+    }
+  }
+  return paths;
+}
+
 async function main() {
   const [latestRelease, releases, notes, highlightsSource] = await Promise.all([
     fetchJson(`${githubApi}/releases/latest?build=${Date.now()}`),
@@ -415,9 +462,10 @@ async function main() {
   ]);
 
   const guidePaths = await buildGuide(projectRoot, outputRoot);
+  const policyPaths = await buildPolicies();
   const sitemap = await readFile(path.join(projectRoot, 'sitemap.xml'), 'utf8');
-  const guideEntries = guidePaths.map(url => `  <url><loc>https://nomo-md.pages.dev${url}</loc></url>`);
-  await writeFile(path.join(outputRoot, 'sitemap.xml'), sitemap.replace('</urlset>', guideEntries.join('\n') + '\n</urlset>'), 'utf8');
+  const entries = [...guidePaths, ...policyPaths].map(url => `  <url><loc>https://nomo-md.pages.dev${url}</loc></url>`);
+  await writeFile(path.join(outputRoot, 'sitemap.xml'), sitemap.replace('</urlset>', entries.join('\n') + '\n</urlset>'), 'utf8');
 
   if (redirectedAssets.length) {
     const redirects = redirectedAssets.map((asset) => {

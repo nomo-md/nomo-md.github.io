@@ -3,6 +3,8 @@
   const pages = [
     { zh: '/', en: '/en/' },
     { zh: '/download/', en: '/en/download/' },
+    { zh: '/privacy/', en: '/en/privacy/' },
+    { zh: '/code-signing/', en: '/en/code-signing/' },
   ];
   const url = new URL(window.location.href);
   const normalizePath = (pathname) => {

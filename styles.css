@@ -820,7 +820,8 @@ h3 {
 
 .footer-shell nav {
   display: flex;
-  gap: 24px;
+  flex-wrap: wrap;
+  gap: 4px 20px;
   color: var(--ink-soft);
   font-size: 14px;
 }
@@ -1003,6 +1004,12 @@ h3 {
   font-size: 13px;
 }
 
+.platform-warning a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .platform-warning strong {
   margin-right: 8px;
   color: var(--ink);
@@ -1170,6 +1177,91 @@ h3 {
   margin-block: 28px;
   border: 1px solid var(--line);
   border-radius: 12px;
+}
+
+/* Privacy and code signing */
+.policy-page .page-hero h1 {
+  font-size: clamp(36px, 5vw, 60px);
+  margin-bottom: 18px;
+}
+
+.policy-page .page-lede {
+  max-width: 45rem;
+  line-height: 1.8;
+}
+
+.policy-body {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) minmax(0, 48rem);
+  gap: clamp(40px, 7vw, 100px);
+  align-items: start;
+  padding-block: 52px 80px;
+}
+
+.policy-outline {
+  position: sticky;
+  top: calc(var(--site-header-height) + 32px);
+  max-height: calc(100dvh - var(--site-header-height) - 64px);
+  overflow: auto;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.policy-outline .eyebrow {
+  margin-bottom: 10px;
+}
+
+.policy-outline ol {
+  margin: 0;
+  padding-left: 1.8em;
+  list-style: decimal-leading-zero;
+}
+
+.policy-outline li::marker {
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.policy-outline a {
+  display: block;
+  padding: 6px 4px;
+}
+
+.policy-outline a:hover,
+.policy-body .prose a:hover {
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.policy-body .prose {
+  color: var(--ink);
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+.policy-body .prose h2 {
+  line-height: 1.4;
+}
+
+.policy-body .prose h2:not(:first-child) {
+  border-top: 1px solid var(--line-soft);
+  padding-top: 32px;
+}
+
+@media (max-width: 760px) {
+  .policy-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding-block: 32px 52px;
+  }
+
+  .policy-outline {
+    position: static;
+    max-height: none;
+    border-bottom: 1px solid var(--line-soft);
+    padding-bottom: 24px;
+  }
 }
 
 .release-source {
