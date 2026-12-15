@@ -1,0 +1,203 @@
+.community-heading {
+  padding-block: clamp(42px, 6vw, 84px) clamp(32px, 4vw, 58px);
+}
+
+.community-heading h1 {
+  margin-bottom: 16px;
+  font-size: var(--type-display);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.community-page main p {
+  margin: 0;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.community-heading p {
+  font-size: clamp(16px, 1.5vw, 19px);
+}
+
+.community-chats,
+.community-project {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(36px, 7vw, 100px);
+  border-top: 1px solid var(--line);
+}
+
+.community-chats {
+  padding-block: 48px;
+}
+
+.community-chats h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-size: clamp(22px, 2.1vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.community-chats .social-icon {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.community-chats .icon-qq {
+  color: #7cdbff;
+}
+
+.community-chats .icon-discord {
+  color: #a7afff;
+}
+
+.community-chats p {
+  max-width: 45ch;
+}
+
+.community-chats .button,
+.group-number {
+  margin-top: 24px;
+  gap: 12px;
+}
+
+.community-chats .button {
+  min-height: 44px;
+  padding-inline: 18px;
+  font-weight: 600;
+  font-size: 15px;
+  border-radius: 8px;
+}
+
+#qq {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.group-number {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.group-number strong {
+  font-size: 21px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 550;
+  user-select: all;
+}
+
+.group-number button {
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 7px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.group-number button:hover {
+  background: var(--surface-soft);
+  border-color: var(--accent);
+}
+
+/* Show the code with a white margin. The link opens the complete QQ invitation. */
+.group-qr {
+  flex: none;
+  width: clamp(144px, 14vw, 178px);
+  aspect-ratio: 1;
+  align-self: center;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.group-qr img {
+  width: 134%;
+  max-width: none;
+  transform: translate(-12.7%, -30.9%);
+}
+
+.community-project {
+  padding-block: 34px 56px;
+}
+
+.community-project a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 14px;
+  align-items: start;
+  padding-block: 12px;
+}
+
+.community-project h2 {
+  font-size: 19px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  line-height: 24px;
+  letter-spacing: -0.015em;
+}
+
+.community-project p {
+  font-size: 14px;
+}
+
+.community-project span {
+  font-size: 22px;
+  line-height: 24px;
+  color: var(--ink-soft);
+}
+
+.community-project a:hover :is(h2, span) {
+  color: var(--mint);
+}
+
+:root[data-theme="light"] .community-chats .icon-qq { color: #08769e; }
+:root[data-theme="light"] .community-chats .icon-discord { color: #5865f2; }
+
+:root:not([data-theme="light"]) .project-mark {
+  filter: invert(1);
+}
+
+@media (max-width: 960px) {
+  .community-chats,
+  .community-project {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-block: 0;
+  }
+
+  .community-chats section {
+    padding-block: 32px;
+  }
+
+  .community-chats section + section,
+  .community-project a + a {
+    border-top: 1px solid var(--line);
+  }
+
+  .community-project a {
+    padding-block: 24px;
+  }
+
+  .community-project {
+    margin-bottom: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  #qq {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .group-qr {
+    align-self: start;
+    width: 176px;
+  }
+}

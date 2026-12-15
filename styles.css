@@ -207,6 +207,119 @@ a {
   color: var(--accent);
 }
 
+.community-menu {
+  position: relative;
+}
+
+.community-menu summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding-inline: 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  list-style: none;
+  white-space: nowrap;
+}
+
+.community-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.community-menu summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.community-menu[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.community-menu[open] summary,
+.community-menu summary:hover,
+.community-menu summary[aria-current="page"] {
+  color: var(--ink);
+  background: var(--tint);
+}
+
+.community-menu > div {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  padding: 6px;
+  min-width: 180px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--menu-bg);
+  box-shadow: var(--shadow);
+}
+
+.community-menu a {
+  gap: 10px;
+}
+
+.social-icon {
+  display: inline-block;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  background-color: currentColor;
+  mask: var(--social-icon) center / contain no-repeat;
+}
+
+.icon-qq {
+  --social-icon: url("/assets/qq.svg");
+}
+
+.icon-discord {
+  --social-icon: url("/assets/discord.svg");
+}
+
+.social-links {
+  display: inline-flex;
+  align-items: center;
+}
+
+.social-links a {
+  justify-content: center;
+  width: 38px;
+}
+
+.community-note {
+  color: var(--ink-soft);
+  font-size: 15px;
+  margin: 26px 0 0;
+}
+
+.community-note a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 1040px) {
+  .community-menu > div {
+    position: static;
+    transform: none;
+    padding: 0 0 0 14px;
+    border: none;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .has-site-menu .site-header .nav-links.is-open {
+    max-height: calc(100dvh - 88px);
+    overflow-y: auto;
+  }
+}
+
 .nav-actions {
   display: flex;
   justify-content: flex-end;
@@ -1570,7 +1683,7 @@ h3 {
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1040px) {
   :root {
     --site-header-height: 69px;
   }

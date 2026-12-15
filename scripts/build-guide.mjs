@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import MarkdownIt from 'markdown-it';
+import { communityLinks } from './community.mjs';
 
 const markdown = new MarkdownIt({ html: false });
 const escape = markdown.utils.escapeHtml;
@@ -298,6 +299,7 @@ export async function buildGuide(projectRoot, outputRoot) {
         ? `<a rel="${rel}" href="${guidePath(lang, topic.slug)}"><small>${label}</small>${escape(topic.navTitle?.[lang] ?? topic.title[lang])}</a>`
         : '';
       const values = {
+        ...communityLinks(!zh),
         SITE_CSS: siteCss, GUIDE_CSS: guideCss, GUIDE_JS: guideJs, THEME_JS: themeJs,
         ARTICLE_CLASS: page === home ? 'guide-article guide-home' : 'guide-article',
         LANG: t('zh-CN', 'en'), TITLE: escape(page.title[lang]),

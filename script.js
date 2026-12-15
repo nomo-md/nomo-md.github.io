@@ -35,8 +35,9 @@ const copyFeedback = pageLanguage.startsWith('en')
   : { success: '已复制', failure: '请手动复制' };
 
 copyButtons.forEach((button) => {
+  const originalLabel = button.textContent;
+  let restoreLabel;
   button.addEventListener('click', async () => {
-    const originalLabel = button.textContent;
 
     try {
       const value = button.dataset.copyText;
@@ -52,8 +53,12 @@ copyButtons.forEach((button) => {
         input.style.opacity = '0';
         document.body.append(input);
         input.select();
-        document.execCommand('copy');
-        input.remove();
+        try {
+          if (!document.execCommand('copy')) throw new Error('Copy failed');
+        } finally {
+          input.remove();
+          button.focus();
+        }
       }
 
       button.textContent = copyFeedback.success;
@@ -61,7 +66,8 @@ copyButtons.forEach((button) => {
       button.textContent = copyFeedback.failure;
     }
 
-    window.setTimeout(() => {
+    window.clearTimeout(restoreLabel);
+    restoreLabel = window.setTimeout(() => {
       button.textContent = originalLabel;
     }, 1800);
   });

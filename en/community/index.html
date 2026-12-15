@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="theme-color" content="#202c3a" />
+    <script src="/theme.js"></script>
+    <script src="/navigation.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="/language.js"></script>
+    <meta name="description" content="Join Nomo on Discord or QQ, report issues, and contribute on GitHub." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+    <meta property="og:site_name" content="Nomo" />
+    <meta property="og:title" content="Nomo community" />
+    <meta property="og:description" content="Join Nomo on Discord or QQ, report issues, and contribute on GitHub." />
+    <meta property="og:url" content="https://nomo-md.pages.dev/en/community/" />
+    <link rel="canonical" href="https://nomo-md.pages.dev/en/community/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://nomo-md.pages.dev/community/" />
+    <link rel="alternate" hreflang="en" href="https://nomo-md.pages.dev/en/community/" />
+    <link rel="alternate" hreflang="x-default" href="https://nomo-md.pages.dev/community/" />
+    <link rel="icon" href="/assets/nomo-logo.png" />
+    <link rel="stylesheet" href="/fonts.css" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/community.css" />
+    <title>Nomo community</title>
+  </head>
+  <body class="inner-page community-page">
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="nav-shell">
+        <a class="brand" href="/en/" aria-label="Nomo home">
+          <img src="/assets/nomo-logo.png" width="32" height="32" alt="" />
+          <span translate="no">Nomo</span>
+        </a>
+        <nav class="nav-links" id="site-navigation" aria-label="Main navigation">
+          <a href="/en/">Product</a>
+          <a href="/en/#nv-features">Features</a>
+          <a href="/en/guide/">Handbook</a>
+          <a href="/releases/">Release notes</a>
+          {{COMMUNITY_MENU}}
+          <a href="https://github.com/nomo-md/nomo" target="_blank" rel="noreferrer noopener">GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
+        <div class="nav-actions">
+          <button class="site-theme-toggle" type="button" hidden></button>
+          <a class="language-link" href="/community/" lang="zh-CN" hreflang="zh-CN" aria-label="Switch to Chinese">中文</a>
+          <a class="button button-small nav-download" href="/en/download/" aria-label="Download Nomo"><span class="nav-label-long">Download Nomo</span><span class="nav-label-short">Download</span></a>
+          <button class="nav-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Open navigation" data-open-label="Open navigation" data-close-label="Close navigation" hidden><span></span><span></span></button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="section-shell">
+      <header class="community-heading">
+        <h1>Nomo community</h1>
+        <p>The code is on GitHub. You can talk to the people who write it here.</p>
+      </header>
+
+      <div class="community-chats">
+        <section id="discord" aria-labelledby="discord-title">
+          <h2 id="discord-title"><span class="social-icon icon-discord" aria-hidden="true"></span>Discord</h2>
+          <p>Ask a question, catch up on releases, or talk through an idea with the people building Nomo. English and Chinese are welcome.</p>
+          <a class="button" href="{{DISCORD_INVITE}}" target="_blank" rel="noopener noreferrer">Join Discord <span aria-hidden="true">↗</span></a>
+        </section>
+        <section id="qq" aria-labelledby="qq-title">
+          <div>
+            <h2 id="qq-title"><span class="social-icon icon-qq" aria-hidden="true"></span>QQ group</h2>
+            <p>Chat in Chinese. Scan with QQ or search for the group ID.</p>
+            <div class="group-number">
+              <strong>{{QQ_GROUP}}</strong>
+              <button type="button" data-copy-text="{{QQ_GROUP}}" aria-live="polite">Copy ID</button>
+            </div>
+          </div>
+          <a class="group-qr" href="/assets/qq-group.jpg" target="_blank" rel="noopener" aria-label="Open the full QQ invitation">
+            <img src="/assets/qq-group.jpg" width="1284" height="2283" alt="Nomo QQ group QR code" />
+          </a>
+        </section>
+      </div>
+
+      <div class="community-project">
+        <a href="https://github.com/nomo-md/nomo/issues/new/choose" target="_blank" rel="noopener noreferrer">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none" /></svg>
+          <div><h2>GitHub Issues</h2><p>Report a bug, request a feature, or follow up on a fix.</p></div>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a href="https://github.com/nomo-md/nomo" target="_blank" rel="noopener noreferrer">
+          <img class="project-mark" src="/assets/github.svg" width="24" height="24" alt="" />
+          <div><h2>Contribute</h2><p>Explore the source, build Nomo, or open a pull request.</p></div>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-shell">
+        <div class="footer-brand">
+          <img src="/assets/nomo-logo.png" width="36" height="36" alt="" />
+          <span translate="no">Nomo</span>
+        </div>
+        <p>Markdown, closer to the act of writing.</p>
+        <nav aria-label="Footer navigation">
+          {{COMMUNITY_SOCIALS}}
+          <a href="/en/">Product</a>
+          <a href="/releases/">Release notes</a>
+          <a href="https://github.com/nomo-md/nomo/issues">Report an issue</a>
+          <a href="/en/privacy/">Privacy policy</a>
+          <a href="/en/code-signing/" title="Code signing policy">Code signing policy</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="/script.js" defer></script>
+  </body>
+</html>

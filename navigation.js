@@ -7,8 +7,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const navigation = header?.querySelector('.nav-links');
   if (!toggle || !navigation) return;
 
-  const compact = window.matchMedia('(max-width: 900px)');
+  const community = navigation.querySelector('.community-menu');
+  const compact = window.matchMedia('(max-width: 1040px)');
   const setOpen = (open, restoreFocus = false) => {
+    if (!open && community) community.open = false;
     navigation.classList.toggle('is-open', open);
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? toggle.dataset.closeLabel : toggle.dataset.openLabel);
@@ -21,11 +23,20 @@ document.addEventListener('DOMContentLoaded', () => {
     if (event.target.closest('a')) setOpen(false);
   });
   document.addEventListener('click', (event) => {
+    if (community && !community.contains(event.target)) community.open = false;
     if (!header.contains(event.target)) setOpen(false);
   });
+  community?.addEventListener('focusout', (event) => {
+    if (event.relatedTarget && !community.contains(event.relatedTarget)) community.open = false;
+  });
   document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape' || toggle.getAttribute('aria-expanded') !== 'true') return;
-    setOpen(false, true);
+    if (event.key !== 'Escape') return;
+    if (community?.open) {
+      community.open = false;
+      community.querySelector('summary').focus();
+    } else if (toggle.getAttribute('aria-expanded') === 'true') {
+      setOpen(false, true);
+    }
   });
   compact.addEventListener('change', () => setOpen(false));
 }, { once: true });

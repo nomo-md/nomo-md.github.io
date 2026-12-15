@@ -4,6 +4,7 @@ import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import MarkdownIt from 'markdown-it';
+import { communityLinks } from './community.mjs';
 import { buildGuide } from './build-guide.mjs';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -364,7 +365,9 @@ function renderHomepageHighlights(release, notes, highlights, locale = 'zh-CN') 
 
 async function renderTemplate(sourcePath, destinationPath, replacements) {
   let html = await readFile(sourcePath, 'utf8');
-  for (const [token, value] of Object.entries(replacements)) {
+  const english = path.relative(outputRoot, destinationPath).split(path.sep)[0] === 'en';
+  const community = communityLinks(english, path.basename(path.dirname(sourcePath)) === 'community');
+  for (const [token, value] of Object.entries({ ...community, ...replacements })) {
     html = html.replaceAll(`{{${token}}}`, value);
   }
   if (/{{[A-Z0-9_]+}}/.test(html)) throw new Error(`${sourcePath} 仍有未替换的模板变量`);
@@ -444,6 +447,7 @@ async function main() {
   await Promise.all([
     cp(path.join(projectRoot, 'assets'), path.join(outputRoot, 'assets'), { recursive: true }),
     cp(path.join(projectRoot, 'styles.css'), path.join(outputRoot, 'styles.css')),
+    cp(path.join(projectRoot, 'community.css'), path.join(outputRoot, 'community.css')),
     cp(path.join(projectRoot, 'home.css'), path.join(outputRoot, 'home.css')),
     cp(path.join(projectRoot, 'fonts.css'), path.join(outputRoot, 'fonts.css')),
     cp(path.join(projectRoot, 'product-demo.css'), path.join(outputRoot, 'product-demo.css')),
@@ -532,6 +536,10 @@ async function main() {
     LATEST_TAG: escapeHtml(latestRelease.tag_name),
     RELEASE_HISTORY: renderReleaseHistory(notes, releases.filter((release) => !release.draft)),
   });
+
+  for (const page of ['community/index.html', 'en/community/index.html']) {
+    await renderTemplate(path.join(projectRoot, page), path.join(outputRoot, page), {});
+  }
 
   const latestManifest = {
     tag: latestRelease.tag_name,

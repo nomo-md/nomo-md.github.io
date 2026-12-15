@@ -3,6 +3,7 @@
   const pages = [
     { zh: '/', en: '/en/' },
     { zh: '/download/', en: '/en/download/' },
+    { zh: '/community/', en: '/en/community/' },
     { zh: '/privacy/', en: '/en/privacy/' },
     { zh: '/code-signing/', en: '/en/code-signing/' },
   ];
