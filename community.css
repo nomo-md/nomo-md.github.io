@@ -58,13 +58,9 @@
   max-width: 45ch;
 }
 
-.community-chats .button,
-.group-number {
+.community-chats .button {
   margin-top: 24px;
   gap: 12px;
-}
-
-.community-chats .button {
   min-height: 44px;
   padding-inline: 18px;
   font-weight: 600;
@@ -80,12 +76,15 @@
 
 .group-number {
   display: flex;
+  margin-top: 12px;
+  gap: 12px;
   align-items: center;
   flex-wrap: wrap;
 }
 
 .group-number strong {
-  font-size: 21px;
+  font-size: 16px;
+  color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
   font-weight: 550;
   user-select: all;
