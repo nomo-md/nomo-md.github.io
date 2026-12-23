@@ -47,7 +47,7 @@ Microsoft Store 版由商店管理更新，不使用上述 GitHub 更新流程�
 
 ## 访问官网
 
-官网的编辑演示在浏览器中运行，输入的内容不会提交给维护者。官网在浏览器本地存储中记住你选择的语言和明暗主题。清除本站的网站数据即可重置这些偏好。根据你访问的域名，网站或下载由 [GitHub Pages](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) 或 [Cloudflare Pages](https://www.cloudflare.com/privacypolicy/) 提供。服务方可能处理 IP 地址、访问时间、请求路径和浏览器信息。部分下载会跳转到 GitHub Releases。
+官网的编辑演示在浏览器中运行，输入的内容不会提交给维护者。官网在浏览器本地存储中记住你选择的语言和明暗主题。清除本站的网站数据即可重置这些偏好。根据你访问的域名，网站或下载由 [GitHub Pages](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) 或 [Cloudflare Pages](https://www.cloudflare.com/privacypolicy/) 提供。服务方可能处理 IP 地址、访问时间、请求路径和浏览器信息。官网的下载入口根据 Cloudflare 提供的访问地区选择下载平台，部分下载会跳转到 GitHub Releases 或 AtomGit。上述平台会接收下载请求。官网按日期、网站、分发平台、版本和安装包累计下载请求次数，统计数据库中不保存 IP 地址、设备标识或 Cookie。
 
 ## 反馈与联系
 

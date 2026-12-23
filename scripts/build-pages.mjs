@@ -6,13 +6,16 @@ import path from 'node:path';
 import MarkdownIt from 'markdown-it';
 import { communityLinks } from './community.mjs';
 import { buildGuide } from './build-guide.mjs';
+import { buildRoutingManifest, loadAtomGitRelease } from './download-routing.mjs';
+import { REPOSITORY, PAGES_FILE_LIMIT, websiteDownloadUrl } from '../lib/download-routing.js';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outputRoot = path.join(projectRoot, 'dist');
-const repository = 'nomo-md/nomo';
+const repository = REPOSITORY;
 const githubApi = `https://api.github.com/repos/${repository}`;
 const githubToken = process.env.GITHUB_TOKEN?.trim() || process.env.GH_TOKEN?.trim();
-const pagesFileLimit = 25 * 1024 * 1024;
+const pagesFileLimit = PAGES_FILE_LIMIT;
+const downloadSource = process.env.CF_PAGES === '1' ? 'cloudflare' : 'github-pages';
 const releaseNotesPattern = /^v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?\.md$/;
 const markdown = new MarkdownIt({ html: false, linkify: true, typographer: true });
 
@@ -240,7 +243,7 @@ function renderDownloadRows(assets, tag, platform, locale = 'zh-CN') {
   return assets
     .filter((asset) => asset.platform === platform)
     .map((asset) => {
-      const href = `/downloads/${encodeURIComponent(tag)}/${encodeURIComponent(asset.name)}`;
+      const href = websiteDownloadUrl(downloadSource, tag, asset.name);
       return `
         <article class="package-row" data-kind="${asset.key}">
           <div class="package-description">
@@ -283,7 +286,7 @@ function renderLinuxDownloadCard(assets, tag, locale = 'zh-CN') {
   const rpm = assets.find((asset) => asset.key === 'linux-rpm');
   if (!deb || !rpm) return '';
   const english = locale === 'en-US';
-  const downloadUrl = (asset) => `/downloads/${encodeURIComponent(tag)}/${encodeURIComponent(asset.name)}`;
+  const downloadUrl = (asset) => websiteDownloadUrl(downloadSource, tag, asset.name);
   return `
             <article class="nv-download-card" data-platform="linux" data-spotlight="">
               <div class="nv-platform-title">
@@ -378,7 +381,7 @@ async function renderTemplate(sourcePath, destinationPath, replacements) {
 async function buildPolicies() {
   const directory = path.join(projectRoot, 'content', 'policies');
   const paths = [];
-  for (const [slug, date] of [['privacy', '2026-12-14'], ['code-signing', '2026-12-14']]) {
+  for (const [slug, date] of [['privacy', '2026-12-23'], ['code-signing', '2026-12-14']]) {
     for (const lang of ['zh', 'en']) {
       const t = (zh, en) => lang === 'zh' ? zh : en;
       const home = t('/', '/en/');
@@ -436,6 +439,10 @@ async function main() {
 
   const highlights = JSON.parse(highlightsSource);
   const assets = resolveAssets(latestRelease);
+  const atomGitRelease = await loadAtomGitRelease(latestRelease.tag_name);
+  const routingManifest = buildRoutingManifest(latestRelease.tag_name, assets, atomGitRelease);
+  const atomGitCount = routingManifest.assets.filter((asset) => asset.atomgit).length;
+  console.log(`AtomGit verified packages: ${atomGitCount}/${assets.length} for ${latestRelease.tag_name}.`);
   // Cloudflare 限制单文件 25 MiB；超限文件沿用下载路径并跳转官方资产，GitHub Pages 仍完整镜像。
   const redirectedAssets = process.env.CF_PAGES === '1'
     ? assets.filter((asset) => asset.size >= pagesFileLimit)
@@ -501,7 +508,7 @@ async function main() {
   ]) {
     const asset = assets.find((item) => item.key === kind);
     homepageReplacements[`${prefix}_SIZE`] = escapeHtml(formatBytes(asset.size));
-    homepageReplacements[`${prefix}_URL`] = `/downloads/${encodeURIComponent(latestRelease.tag_name)}/${encodeURIComponent(asset.name)}`;
+    homepageReplacements[`${prefix}_URL`] = websiteDownloadUrl(downloadSource, latestRelease.tag_name, asset.name);
   }
   for (const [relativePath, locale] of [['index.html', 'zh-CN'], ['en/index.html', 'en-US']]) {
     await renderTemplate(path.join(projectRoot, relativePath), path.join(outputRoot, relativePath), {
@@ -558,6 +565,19 @@ async function main() {
     `${JSON.stringify(latestManifest, null, 2)}\n`,
     'utf8',
   );
+
+  await writeFile(
+    path.join(outputRoot, 'downloads', 'routing.json'),
+    `${JSON.stringify(routingManifest, null, 2)}\n`,
+    'utf8',
+  );
+  if (downloadSource === 'cloudflare') {
+    await writeFile(path.join(outputRoot, '_routes.json'), `${JSON.stringify({
+      version: 1,
+      include: ['/api/download/*', '/api/download-stats'],
+      exclude: [],
+    }, null, 2)}\n`, 'utf8');
+  }
 
   console.log(`Built ${latestRelease.tag_name}: ${assets.length} installers, ${notes.length} release-note files.`);
 }

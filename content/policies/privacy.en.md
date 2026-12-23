@@ -47,7 +47,7 @@ Consult the privacy policies of your chosen WebDAV provider, image servers, uplo
 
 ## Visiting the website
 
-The editor demo runs in your browser and does not send your input to Nomo’s maintainers. The site remembers your language and theme choices in browser local storage. Clear site data to reset them. Depending on the domain you visit, [GitHub Pages](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) or [Cloudflare Pages](https://www.cloudflare.com/privacypolicy/) serves the website and downloads. These services may process your IP address, access time, requested path and browser details. Some downloads redirect to GitHub Releases.
+The editor demo runs in your browser and does not send your input to Nomo’s maintainers. The site remembers your language and theme choices in browser local storage. Clear site data to reset them. Depending on the domain you visit, [GitHub Pages](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) or [Cloudflare Pages](https://www.cloudflare.com/privacypolicy/) serves the website and downloads. These services may process your IP address, access time, requested path and browser details. Website download links use the access region provided by Cloudflare to choose a download provider. Some downloads redirect to GitHub Releases or AtomGit, which receive the download request. The website counts download requests by date, website, distribution provider, version and package. The statistics database does not store IP addresses, device identifiers or cookies.
 
 ## Feedback and contact
 
