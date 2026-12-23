@@ -439,7 +439,7 @@ async function main() {
 
   const highlights = JSON.parse(highlightsSource);
   const assets = resolveAssets(latestRelease);
-  const atomGitRelease = await loadAtomGitRelease(latestRelease.tag_name);
+  const atomGitRelease = await loadAtomGitRelease(latestRelease.tag_name, assets, fetchJson);
   const routingManifest = buildRoutingManifest(latestRelease.tag_name, assets, atomGitRelease);
   const atomGitCount = routingManifest.assets.filter((asset) => asset.atomgit).length;
   console.log(`AtomGit verified packages: ${atomGitCount}/${assets.length} for ${latestRelease.tag_name}.`);

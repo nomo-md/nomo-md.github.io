@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { test } from 'node:test';
-import { buildRoutingManifest } from '../scripts/download-routing.mjs';
+import { buildRoutingManifest, loadAtomGitRelease } from '../scripts/download-routing.mjs';
 import {
   CLOUDFLARE_ORIGIN,
   GITHUB_PAGES_ORIGIN,
@@ -102,6 +102,51 @@ test('AtomGit must be stable and match tag, asset name, size, hash and official 
     assert.equal(buildRoutingManifest(tag, assets, release).assets[0].atomgit, null);
   }
   assert.throws(() => buildRoutingManifest(tag, [{ ...assets[0], name: 'Nomo_0.8.0_x64-setup.exe' }], atomgit));
+});
+
+function receiptEntry(release) {
+  return { type: 'file', encoding: 'base64', content: Buffer.from(JSON.stringify(release)).toString('base64') };
+}
+
+test('verified GitHub release receipt is preferred over the AtomGit public API', async (t) => {
+  const direct = t.mock.method(globalThis, 'fetch', async () => {
+    throw new Error('AtomGit is blocked for site builds');
+  });
+  const release = await loadAtomGitRelease(tag, assets, async (url) => {
+    assert.equal(url, `https://api.github.com/repos/nomo-md/nomo/contents/releases/${tag}.json?ref=atomgit-release-index`);
+    return receiptEntry(atomgit);
+  });
+  assert.equal(direct.mock.callCount(), 0);
+  assert.deepEqual(buildRoutingManifest(tag, assets, release).assets.map((asset) => asset.atomgit),
+    assets.map((asset) => atomGitReleaseUrl(tag, asset.name)));
+});
+
+test('missing, incomplete or mismatched receipt falls back to AtomGit without credentials', async (t) => {
+  const direct = t.mock.method(globalThis, 'fetch', async (url, options) => {
+    assert.equal(url, `https://api.atomgit.com/api/v5/repos/nomo-md/nomo/releases/${tag}`);
+    assert.equal(options.headers.Authorization, undefined);
+    return Response.json(atomgit);
+  });
+  const loaders = [
+    async () => { throw new Error('GitHub 404'); },
+    async () => ({ type: 'dir', content: '' }),
+    async () => receiptEntry({ ...atomgit, assets: [atomgit.assets[0]] }),
+    async () => receiptEntry({ ...atomgit, release_status: 'pre' }),
+    async () => receiptEntry({ ...atomgit, tag_name: 'v0.8.0' }),
+    async () => receiptEntry({ ...atomgit, assets: atomgit.assets.map((asset) => ({ ...asset, digest: 'wrong' })) }),
+  ];
+  for (const loadReceipt of loaders) {
+    const release = await loadAtomGitRelease(tag, assets, loadReceipt);
+    assert.deepEqual(release, atomgit);
+  }
+  assert.equal(direct.mock.callCount(), loaders.length);
+});
+
+test('both receipt and AtomGit API unavailable preserve the fallback download paths', async (t) => {
+  t.mock.method(globalThis, 'fetch', async () => new Response('Unavailable', { status: 418 }));
+  const release = await loadAtomGitRelease(tag, assets, async () => { throw new Error('GitHub 404'); });
+  assert.equal(release, null);
+  assert.ok(buildRoutingManifest(tag, assets, release).assets.every((asset) => asset.atomgit === null));
 });
 
 test('CN selects the verified AtomGit package from both websites and totals stay non-overlapping', async () => {
